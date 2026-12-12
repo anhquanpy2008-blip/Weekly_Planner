@@ -41,7 +41,6 @@ describe('Part 1 Features: Focus Timer / Pomodoro, Projects, Backup Reminder & S
       expect(afterStart.timerWidgetOpen).toBe(true);
       expect(afterStart.tasks.find((t) => t.id === 't2')?.status).toBe('in_progress');
 
-      // Simulate 125 seconds elapsed
       useAppStore.getState().updateTimerConfig({
         accumulatedSeconds: 125,
         startedAtMs: Date.now(),
@@ -127,7 +126,6 @@ describe('Part 1 Features: Focus Timer / Pomodoro, Projects, Backup Reminder & S
       expect(useAppStore.getState().projects.some((p) => p.id === created.id)).toBe(false);
       expect(useAppStore.getState().tasks.find((t) => t.id === 't1')?.projectId).toBeUndefined();
 
-      // Undo restores both project and task link
       useAppStore.getState().undo();
       expect(useAppStore.getState().projects.some((p) => p.id === created.id)).toBe(true);
       expect(useAppStore.getState().tasks.find((t) => t.id === 't1')?.projectId).toBe(created.id);
@@ -189,7 +187,6 @@ describe('Part 1 Features: Focus Timer / Pomodoro, Projects, Backup Reminder & S
         ),
       ).toEqual({ due: true, daysSinceLastBackup: 9 });
 
-      // Snoozed into future
       expect(
         isBackupReminderDue(
           {

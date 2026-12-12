@@ -75,13 +75,13 @@ describe('Intervals & Availability (Vietnam UTC+7)', () => {
     ];
 
     const freeAllDay = getFreeIntervalsForDay(date, availability, busyEvents);
-    expect(totalIntervalMinutes(freeAllDay)).toBe(360); // 6h: 08-09, 12-14, 15-18
+    expect(totalIntervalMinutes(freeAllDay)).toBe(360);
 
     const cutoff13 = Date.parse(toVietnamIso(date, '13:00'));
     const freeRemaining = getFreeIntervalsForDay(date, availability, busyEvents, {
       cutoffMs: cutoff13,
     });
-    expect(totalIntervalMinutes(freeRemaining)).toBe(240); // 4h: 13-14, 15-18
+    expect(totalIntervalMinutes(freeRemaining)).toBe(240);
   });
 
   it('treats adjacent intervals as non-overlapping and merges them', () => {
@@ -206,8 +206,8 @@ describe('Copy Day & Copy Week Policies', () => {
     const plan = planCopyDay(baseInput, '2026-12-07', ['2026-12-07', '2026-12-08', '2026-12-09'], {
       policy: 'skip',
     });
-    expect(plan.newEvents).toHaveLength(1); // Only 2026-12-09
-    expect(plan.skippedCount).toBe(1); // 2026-12-08 skipped
+    expect(plan.newEvents).toHaveLength(1);
+    expect(plan.skippedCount).toBe(1);
     expect(plan.newEvents[0].id).not.toBe(monEvent.id);
   });
 
@@ -321,7 +321,7 @@ describe('Dashboard Stats, Planned vs Actual, and Goals', () => {
     ];
 
     const planned = computePlannedTimeStats(weekEvents, SAMPLE_CATEGORIES, weekStart);
-    expect(planned.studyWorkUnionMinutes).toBe(180); // 3h union
+    expect(planned.studyWorkUnionMinutes).toBe(180);
     expect(planned.hasCategoryOverlap).toBe(true);
 
     const logs: TimeLog[] = [

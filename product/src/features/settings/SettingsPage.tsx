@@ -40,7 +40,6 @@ export function SettingsPage() {
         </p>
       </header>
 
-      {/* Tabs */}
       <div className="wf-segmented flex-wrap" role="tablist" aria-label="Danh mục cài đặt">
         {(
           [

@@ -6,10 +6,6 @@ export interface SmartPromptContext {
   timeZone?: string;
 }
 
-/**
- * Builds the strict server-owned system prompt for WeekFlow Smart Input.
- * Uses relative imports only so it can be imported directly by Vercel Functions in `product/api/**`.
- */
 export function buildSmartInputSystemPrompt(ctx: SmartPromptContext): string {
   const weekEnd = addDaysToDateOnly(ctx.selectedWeekStart, 6);
   const tz = ctx.timeZone || 'Asia/Ho_Chi_Minh';

@@ -66,9 +66,6 @@ export interface SmartParseRequestContext {
   selectedWeekStart: string;
 }
 
-/**
- * Synchronous initial placeholder status before `/api/ai/status` resolves.
- */
 export function getGroqConfigStatus(): GroqConfigStatus {
   return {
     provider: 'Groq Cloud',
@@ -77,9 +74,6 @@ export function getGroqConfigStatus(): GroqConfigStatus {
   };
 }
 
-/**
- * Fetches live server AI status from `GET /api/ai/status`.
- */
 export async function fetchGroqServerStatus(options?: {
   signal?: AbortSignal;
   fetchImpl?: FetchLike;
@@ -158,9 +152,6 @@ function fallbackMessageForCode(code: GroqErrorCode, status?: number): string {
   }
 }
 
-/**
- * Tests server-side Groq connectivity via `GET /api/ai/status?check=1`.
- */
 export async function testGroqConnection(options?: {
   signal?: AbortSignal;
   fetchImpl?: FetchLike;
@@ -259,10 +250,6 @@ export async function testGroqConnection(options?: {
   }
 }
 
-/**
- * Calls server-side `POST /api/ai/smart-parse` with `{ input, ctx }`.
- * The server builds the system prompt, chooses the model, and calls Groq securely.
- */
 export async function requestGroqSmartParse(
   input: string,
   ctx: SmartParseRequestContext,

@@ -100,9 +100,6 @@ function shiftEventToDate(
   };
 }
 
-/**
- * Filter materialized events whose start date belongs to `sourceDate`.
- */
 export function getEventsOwnedByDate(
   input: MaterializeInput,
   sourceDate: string,
@@ -211,7 +208,6 @@ function planMappedCopies(
       continue;
     }
 
-    // policy === 'keep'
     newEvents.push(candidate);
   }
 
@@ -226,9 +222,6 @@ function planMappedCopies(
   };
 }
 
-/**
- * Plan copying events from `sourceDate` to one or more `targetDates` (excluding self-copy).
- */
 export function planCopyDay(
   input: MaterializeInput,
   sourceDate: string,
@@ -251,9 +244,6 @@ export function planCopyDay(
   return planMappedCopies(input, pairs, options);
 }
 
-/**
- * Plan copying all materialized events from `sourceWeekStart` (Monday) to `targetWeekStart` (Monday).
- */
 export function planCopyWeek(
   input: MaterializeInput,
   sourceWeekStart: string,
@@ -291,9 +281,6 @@ export function planCopyWeek(
   return planMappedCopies(input, pairs, options);
 }
 
-/**
- * Build a DayTemplate from a list of timed events on a source day.
- */
 export function createDayTemplateFromEvents(
   name: string,
   events: MaterializedEvent[],

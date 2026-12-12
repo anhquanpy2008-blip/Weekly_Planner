@@ -5,7 +5,7 @@ import { createTimeoutSignal } from '@/api/httpClient';
 
 export const SUPABASE_SESSION_KEY = 'weekflow:supabase_session:v1';
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
-const SESSION_EXPIRY_SKEW_MS = 60 * 1000; // Refresh/reject 60s before actual expiry
+const SESSION_EXPIRY_SKEW_MS = 60 * 1000;
 
 export function isSupabaseSessionExpired(
   session: Pick<SupabaseSession, 'expiresAtMs'>,
@@ -104,7 +104,6 @@ export function loadSupabaseSession(nowMs: number = Date.now()): SupabaseSession
       userId: parsed.userId,
       email: parsed.email,
     };
-    // If expired and there is no refreshToken to renew it, clear stale session
     if (isSupabaseSessionExpired(session, nowMs) && !session.refreshToken) {
       clearSupabaseSession();
       return null;

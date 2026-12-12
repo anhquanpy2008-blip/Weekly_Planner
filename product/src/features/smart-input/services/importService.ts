@@ -38,9 +38,6 @@ function resolveCategoryId(kind: string, categories: Category[]): string {
   return match?.id ?? categories[0]?.id ?? 'work';
 }
 
-/**
- * Build a validated atomic commit payload from user-approved Smart Input drafts.
- */
 export function buildSmartImportPayload(
   eventDrafts: ImportEventDraft[],
   taskDrafts: ImportTaskDraft[],

@@ -132,7 +132,6 @@ export const SmartInputDialog: React.FC = () => {
   const [step, setStep] = useState<'input' | 'preview'>('input');
   const [confirmReplacePending, setConfirmReplacePending] = useState(false);
 
-  // Parsed & editable preview state
   const [parseSource, setParseSource] = useState<'local' | 'ai'>('local');
   const [modelUsed, setModelUsed] = useState<string | undefined>(undefined);
   const [eventDrafts, setEventDrafts] = useState<ImportEventDraft[]>([]);
@@ -209,7 +208,6 @@ export const SmartInputDialog: React.FC = () => {
       }
     }
 
-    // AI Parser path
     if (!groqConfig.configured) {
       setParseError(
         'AI chưa được cấu hình trên máy chủ. Bạn có thể chuyển sang bộ phân tích Offline ngay bên dưới.',
@@ -351,7 +349,6 @@ export const SmartInputDialog: React.FC = () => {
     >
       {step === 'input' ? (
         <div className="space-y-4">
-          {/* Status & Mode Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2 text-xs">
               {groqConfig.configured ? (
@@ -398,7 +395,6 @@ export const SmartInputDialog: React.FC = () => {
             </div>
           </div>
 
-          {/* Multiline Textarea */}
           <div>
             <textarea
               rows={8}
@@ -448,7 +444,6 @@ export const SmartInputDialog: React.FC = () => {
             </div>
           </div>
 
-          {/* Error Banner (preserves user text + offers Local Parser fallback) */}
           {parseError && (
             <div
               className="p-3.5 rounded-xl border text-xs space-y-2"
@@ -472,7 +467,6 @@ export const SmartInputDialog: React.FC = () => {
             </div>
           )}
 
-          {/* Input Actions */}
           <div
             className="pt-3 border-t flex items-center justify-between gap-2 flex-wrap"
             style={{ borderColor: 'var(--wf-border)' }}
@@ -520,9 +514,7 @@ export const SmartInputDialog: React.FC = () => {
           </div>
         </div>
       ) : (
-        /* Editable Preview Step */
         <div className="space-y-4">
-          {/* Summary Bar */}
           <div
             className="p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs"
             style={{
@@ -561,7 +553,6 @@ export const SmartInputDialog: React.FC = () => {
             </span>
           </div>
 
-          {/* Warnings & Unresolved */}
           {(warnings.length > 0 || unresolvedLines.length > 0) && (
             <div
               className="p-3 rounded-xl border text-xs space-y-1.5"
@@ -589,7 +580,6 @@ export const SmartInputDialog: React.FC = () => {
             </div>
           )}
 
-          {/* Events Section */}
           {eventDrafts.length > 0 && (
             <div className="space-y-2">
               <h3 className="text-xs font-medium" style={{ color: 'var(--wf-muted)' }}>
@@ -688,7 +678,6 @@ export const SmartInputDialog: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Recurrence badge & toggle */}
                       <div className="flex flex-wrap items-center justify-between gap-2 pl-7 text-[11px]">
                         <button
                           type="button"
@@ -715,7 +704,6 @@ export const SmartInputDialog: React.FC = () => {
                         )}
                       </div>
 
-                      {/* Conflict Resolver */}
                       {hasConflict && (
                         <div
                           className="ml-7 p-2 rounded-lg text-[11px] flex flex-wrap items-center justify-between gap-2"
@@ -752,7 +740,6 @@ export const SmartInputDialog: React.FC = () => {
             </div>
           )}
 
-          {/* Tasks Section */}
           {taskDrafts.length > 0 && (
             <div className="space-y-2">
               <h3 className="text-xs font-medium" style={{ color: 'var(--wf-muted)' }}>
@@ -821,7 +808,6 @@ export const SmartInputDialog: React.FC = () => {
             </div>
           )}
 
-          {/* Replace Explicit Confirmation Banner */}
           {confirmReplacePending && (
             <div
               className="p-3 rounded-xl border text-xs flex flex-wrap items-center justify-between gap-2"
@@ -852,7 +838,6 @@ export const SmartInputDialog: React.FC = () => {
             </div>
           )}
 
-          {/* Preview Actions */}
           <div
             className="pt-3 border-t flex flex-wrap items-center justify-between gap-2"
             style={{ borderColor: 'var(--wf-border)' }}

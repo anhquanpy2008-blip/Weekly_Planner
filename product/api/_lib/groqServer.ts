@@ -1,15 +1,11 @@
-/**
- * Shared server-only utilities for `product/api/ai/*` Vercel Functions.
- * Uses relative imports only (no `@/` alias).
- */
 
 export const GROQ_CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions';
 export const GROQ_MODELS_URL = 'https://api.groq.com/openai/v1/models';
 export const DEFAULT_SERVER_GROQ_MODEL = 'qwen/qwen3.8-27b';
 
-export const AI_RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
-export const AI_RATE_LIMIT_MAX_REQUESTS = 10; // 10 requests / minute / IP
-export const AI_MAX_BODY_BYTES = 16 * 1024; // 16 KB
+export const AI_RATE_LIMIT_WINDOW_MS = 60_000;
+export const AI_RATE_LIMIT_MAX_REQUESTS = 10;
+export const AI_MAX_BODY_BYTES = 16 * 1024;
 export const AI_MAX_INPUT_CHARS = 4000;
 export const AI_MAX_TOKENS = 2048;
 export const AI_CHAT_TIMEOUT_MS = 25_000;
@@ -96,10 +92,6 @@ export function readServerGroqConfig(): {
   return { apiKey, model, configured };
 }
 
-/**
- * Maps upstream Groq HTTP errors to sanitized Vietnamese messages and GroqErrorCode.
- * NEVER includes raw Groq response text or API keys.
- */
 export function mapUpstreamGroqError(
   status: number,
   upstreamBodyLower: string,

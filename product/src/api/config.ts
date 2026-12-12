@@ -1,11 +1,3 @@
-/**
- * Centralized API endpoints, timeouts, and environment configuration.
- *
- * Security rule:
- * - Browser code NEVER reads or holds AI API keys or selects AI models via VITE_*.
- * - AI calls go exclusively through same-origin server endpoints (`/api/ai/*`).
- * - All external endpoints use HTTPS.
- */
 
 export const API_ENDPOINTS = {
   ai: {
@@ -38,7 +30,6 @@ export function readSupabaseEnv(override?: { url?: string; anonKey?: string }): 
     .replace(/\/+$/, '');
   const anonKey = (override?.anonKey ?? import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim();
 
-  // Only accept HTTPS (or localhost for local Supabase CLI development)
   const isSafeUrl =
     rawUrl.startsWith('https://') ||
     rawUrl.startsWith('http://localhost') ||

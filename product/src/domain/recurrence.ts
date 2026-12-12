@@ -20,7 +20,7 @@ import {
 } from '@/domain/dateUtils';
 import { intervalsOverlap } from '@/domain/intervals';
 
-const MAX_EXPANSION_DAYS = 400; // Safety guard against infinite expansion
+const MAX_EXPANSION_DAYS = 400;
 
 export interface MaterializeInput {
   events: CalendarEvent[];
@@ -32,10 +32,6 @@ export interface MaterializeInput {
   confirmedLeaves?: Holiday[];
 }
 
-/**
- * Expand single events, weekly recurrence rules, and linked day templates
- * for [rangeStartDate, rangeEndDate] inclusive (plus 1 prior day to capture cross-midnight overlaps).
- */
 export function materializeEventsForRange(
   input: MaterializeInput,
   rangeStartDate: string,
@@ -54,7 +50,6 @@ export function materializeEventsForRange(
 
   const result: MaterializedEvent[] = [];
 
-  // 1. Standalone events overlapping range
   for (const ev of input.events) {
     const startMs = parseEventTimeMs(ev.start, ev.allDay);
     const endMs = parseEventTimeMs(ev.end, ev.allDay);
@@ -66,7 +61,6 @@ export function materializeEventsForRange(
     }
   }
 
-  // 2. Weekly recurrence rules
   const excByRuleDate = new Map<string, EventException>();
   for (const exc of input.eventExceptions) {
     excByRuleDate.set(`${exc.seriesId}::${exc.occurrenceDate}`, exc);
@@ -77,7 +71,6 @@ export function materializeEventsForRange(
     const ruleStartMonday = getMondayOfWeek(rule.startDate);
     const weekdaySet = new Set(rule.weekdays);
 
-    // If count is specified, we count occurrences from rule.startDate up to rangeEndDate
     let occurrenceCount = 0;
     const countScanStart = rule.count !== undefined ? rule.startDate : scanStartDate;
     const effectiveStart = countScanStart < rule.startDate ? rule.startDate : countScanStart;
@@ -136,7 +129,6 @@ export function materializeEventsForRange(
     }
   }
 
-  // 3. Linked Day Templates
   const templateById = new Map<string, DayTemplate>(input.templates.map((t) => [t.id, t]));
   const tplExcMap = new Map<string, TemplateException>();
   for (const exc of input.templateExceptions) {
@@ -186,7 +178,6 @@ export function materializeEventsForRange(
     }
   }
 
-  // 4. Mark conflicts among timed busy events
   const timedBusy = result
     .map((ev, index) => ({
       index,

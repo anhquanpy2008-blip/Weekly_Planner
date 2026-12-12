@@ -34,10 +34,6 @@ export const PRIORITY_ORDER: Record<Priority, number> = {
   none: 4,
 };
 
-/**
- * Returns the exclusive expiration boundary (epoch ms) for a task's due date/time.
- * Date-only due expires at next local midnight (end of that day in Vietnam).
- */
 export function getTaskDueBoundaryMs(task: Task): number | null {
   if (task.dueAt) {
     const ms = Date.parse(task.dueAt);
@@ -76,11 +72,6 @@ export function sortTasksByPriorityAndDue(tasks: Task[]): Task[] {
   });
 }
 
-/**
- * Weekly eligible tasks denominator:
- * tasks explicitly planned for selected week OR due in week OR linked to an event in week;
- * deduplicated by task ID.
- */
 export function getWeeklyEligibleTasks(
   tasks: Task[],
   weekEvents: MaterializedEvent[],

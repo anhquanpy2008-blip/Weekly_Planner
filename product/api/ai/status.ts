@@ -9,12 +9,6 @@ import {
   readServerGroqConfig,
 } from '../_lib/groqServer';
 
-/**
- * GET /api/ai/status
- * - Default: returns `{ configured: boolean, model: string }` (never exposes key).
- * - With `?check=1`: verifies server-side connectivity to Groq `/models` and model availability
- *   (rate-limited per IP, never exposes raw Groq error messages or API keys).
- */
 export async function GET(request: Request): Promise<Response> {
   const { apiKey, model, configured } = readServerGroqConfig();
   const url = new URL(request.url);

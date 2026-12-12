@@ -33,7 +33,7 @@
   <rect width="1600" height="900" fill="url(#sunGlow)" />
   <circle cx="1216" cy="198" r="56" fill="#FFFDF5" opacity="0.85" />
 
-  <!-- Far misty ridge -->
+  
   <path
     d="M0 540 C220 460, 410 490, 640 535 C890 585, 1120 430, 1380 475 C1485 493, 1550 515, 1600 525 L1600 900 L0 900 Z"
     fill="url(#hillFar)"
@@ -41,7 +41,7 @@
   />
   <rect y="460" width="1600" height="220" fill="url(#mist)" />
 
-  <!-- Mid rolling hills -->
+  
   <path
     d="M0 635 C210 560, 480 575, 760 650 C1030 722, 1270 555, 1600 610 L1600 900 L0 900 Z"
     fill="url(#hillMid)"
@@ -49,7 +49,7 @@
   />
   <rect y="585" width="1600" height="190" fill="url(#mist)" opacity="0.7" />
 
-  <!-- Foreground gentle slope -->
+  
   <path
     d="M0 745 C310 690, 620 790, 980 735 C1240 696, 1440 730, 1600 760 L1600 900 L0 900 Z"
     fill="url(#hillNear)"

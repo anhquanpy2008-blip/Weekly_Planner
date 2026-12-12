@@ -1,4 +1,4 @@
-/* FullCalendar stationery-grid integration using WeekFlow CSS variables */
+
 .wf-calendar .fc {
   --fc-border-color: var(--wf-border);
   --fc-page-bg-color: var(--wf-surface);
@@ -49,7 +49,7 @@
   width: 100%;
 }
 
-/* Signature detail: crisp 2px ink rule atop today's column header */
+
 .wf-calendar .fc .fc-col-header-cell.fc-day-today {
   background-color: color-mix(in srgb, var(--wf-primary) 7%, var(--wf-bg));
   box-shadow: inset 0 2px 0 var(--wf-primary);

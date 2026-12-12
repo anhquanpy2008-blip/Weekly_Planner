@@ -8,7 +8,6 @@ import type { ParseContext, SmartParseResult } from '@/features/smart-input/type
 
 function extractJsonObject(rawContent: string): unknown {
   const trimmed = rawContent.trim();
-  // Strip optional markdown code fences if a model adds them
   const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(trimmed);
   const candidate = fenced ? fenced[1].trim() : trimmed;
   try {

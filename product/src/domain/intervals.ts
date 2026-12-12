@@ -8,17 +8,10 @@ import {
   vnDateStartMs,
 } from '@/domain/dateUtils';
 
-/**
- * Half-open interval overlap check: [a.start, a.end) overlaps [b.start, b.end)
- * Adjacent intervals (a.end === b.start) do NOT overlap.
- */
 export function intervalsOverlap(a: Interval, b: Interval): boolean {
   return a.startMs < b.endMs && b.startMs < a.endMs;
 }
 
-/**
- * Merge overlapping or adjacent intervals into sorted disjoint intervals.
- */
 export function mergeIntervals(intervals: Interval[]): Interval[] {
   const valid = intervals
     .filter((i) => i.endMs > i.startMs)
@@ -37,9 +30,6 @@ export function mergeIntervals(intervals: Interval[]): Interval[] {
   return merged;
 }
 
-/**
- * Clip an interval to [boundStartMs, boundEndMs). Returns null if empty.
- */
 export function clipInterval(interval: Interval, boundStartMs: number, boundEndMs: number): Interval | null {
   const startMs = Math.max(interval.startMs, boundStartMs);
   const endMs = Math.min(interval.endMs, boundEndMs);
@@ -47,9 +37,6 @@ export function clipInterval(interval: Interval, boundStartMs: number, boundEndM
   return { startMs, endMs };
 }
 
-/**
- * Subtract a list of busy intervals from a list of available window intervals.
- */
 export function subtractIntervals(windows: Interval[], busy: Interval[]): Interval[] {
   const mergedWindows = mergeIntervals(windows);
   const mergedBusy = mergeIntervals(busy);
@@ -79,9 +66,6 @@ export function totalIntervalMinutes(intervals: Interval[]): number {
   return intervals.reduce((acc, iv) => acc + Math.max(0, iv.endMs - iv.startMs) / MS_PER_MINUTE, 0);
 }
 
-/**
- * Convert a date's availability config into millisecond intervals.
- */
 export function getDayAvailabilityWindows(
   dateStr: string,
   availability: Availability[],
@@ -107,9 +91,6 @@ export function getDayAvailabilityWindows(
   return mergeIntervals(windows);
 }
 
-/**
- * Convert busy events into millisecond intervals clipped to a specific local day.
- */
 export function getDayBusyIntervals(
   dateStr: string,
   events: Pick<MaterializedEvent, 'start' | 'end' | 'allDay' | 'busy'>[],
@@ -127,10 +108,6 @@ export function getDayBusyIntervals(
   return mergeIntervals(raw);
 }
 
-/**
- * Compute free intervals for a given date.
- * If `cutoffMs` is provided (e.g., current time for today), intervals before cutoff are excluded.
- */
 export function getFreeIntervalsForDay(
   dateStr: string,
   availability: Availability[],

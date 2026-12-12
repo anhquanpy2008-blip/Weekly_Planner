@@ -23,10 +23,6 @@ function formatRange(ev: { allDay: boolean; start: string; end: string }): strin
   return `${s.timeStr}–${e.timeStr}`;
 }
 
-/**
- * Run duplicate & overlap conflict detection across existing materialized events
- * and within the proposed import batch itself.
- */
 export function annotateImportConflicts(
   drafts: ImportEventDraft[],
   materializeInput: MaterializeInput,
@@ -60,7 +56,6 @@ export function annotateImportConflicts(
       ? Date.parse(`${addDaysToDateOnly(draft.date, 1)}T00:00:00+07:00`)
       : Date.parse(toVietnamIso(draft.date, draft.endTime));
 
-    // 1. Check against existing store events / recurring instances / templates
     for (const ex of existing) {
       const exStartMs = parseEventTimeMs(ex.start, ex.allDay);
       const exEndMs = parseEventTimeMs(ex.end, ex.allDay);
@@ -101,7 +96,6 @@ export function annotateImportConflicts(
       }
     }
 
-    // 2. Check overlaps with earlier selected drafts in the same batch
     if (!draft.allDay) {
       for (let j = 0; j < drafts.length; j++) {
         if (j === idx) continue;
@@ -120,7 +114,6 @@ export function annotateImportConflicts(
       }
     }
 
-    // Default safe conflictAction: skip exact duplicates, keep overlaps until user chooses
     const hasDuplicate = conflicts.some((c) => c.kind === 'duplicate');
     const nextAction =
       draft.conflicts.length === 0 && hasDuplicate ? 'skip' : draft.conflictAction;

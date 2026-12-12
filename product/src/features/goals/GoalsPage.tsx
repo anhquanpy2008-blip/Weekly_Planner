@@ -95,7 +95,6 @@ export function GoalsPage() {
 
   return (
     <div className="space-y-6 wf-enter">
-      {/* Header */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-[28px] font-medium leading-[1.15] tracking-[-0.02em]">
@@ -115,7 +114,6 @@ export function GoalsPage() {
         </button>
       </header>
 
-      {/* Week Selector & Summary */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
           <button
@@ -159,7 +157,6 @@ export function GoalsPage() {
         </div>
       </div>
 
-      {/* Goals List */}
       {weekGoals.length === 0 ? (
         <div className="wf-card p-10 text-center space-y-3">
           <Target className="w-7 h-7 mx-auto" strokeWidth={1.5} style={{ color: 'var(--wf-muted)' }} />
@@ -267,7 +264,6 @@ export function GoalsPage() {
         </div>
       )}
 
-      {/* Create Goal Modal */}
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}

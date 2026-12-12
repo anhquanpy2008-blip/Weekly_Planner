@@ -187,7 +187,6 @@ export function AnalyticsPage() {
 
   return (
     <div className="space-y-6 wf-enter">
-      {/* Header */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-[28px] font-medium leading-[1.15] tracking-[-0.02em]">
@@ -207,7 +206,6 @@ export function AnalyticsPage() {
         </button>
       </header>
 
-      {/* Week Selector */}
       <div className="flex items-center gap-1.5">
         <button
           type="button"
@@ -234,7 +232,6 @@ export function AnalyticsPage() {
         </button>
       </div>
 
-      {/* Summary KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="wf-card p-5">
           <div className="text-xs font-normal" style={{ color: 'var(--wf-muted)' }}>
@@ -286,7 +283,6 @@ export function AnalyticsPage() {
         </div>
       </div>
 
-      {/* Charts — Primary Chart (8 cols) + Ranked Category Breakdown (4 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="wf-card p-5 lg:col-span-8 space-y-4">
           <div className="flex items-center justify-between gap-2">
@@ -409,7 +405,6 @@ export function AnalyticsPage() {
         </div>
       </div>
 
-      {/* Time Logs List */}
       <div className="wf-card p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-[15px] font-medium">Nhật ký thời gian thực tế trong tuần</h2>
@@ -485,7 +480,6 @@ export function AnalyticsPage() {
         )}
       </div>
 
-      {/* Add Time Log Modal */}
       <Modal
         open={logOpen}
         onClose={() => setLogOpen(false)}

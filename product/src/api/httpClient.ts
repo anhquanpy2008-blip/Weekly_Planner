@@ -1,8 +1,5 @@
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
-/**
- * Combines an optional external AbortSignal with an automatic timeout signal.
- */
 export function createTimeoutSignal(
   timeoutMs: number,
   external?: AbortSignal,

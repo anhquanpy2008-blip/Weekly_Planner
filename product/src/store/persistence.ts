@@ -6,8 +6,8 @@ import { PRESET_THEMES } from '@/styles/tokens';
 export const STORAGE_KEY = 'weekflow:v1';
 export const TIMER_STORAGE_KEY = 'weekflow:timer:v1';
 export const CUSTOM_RINGTONE_KEY = 'weekflow:ringtone:v1';
-export const MAX_CUSTOM_RINGTONE_BYTES = 2 * 1024 * 1024; // 2 MB
-export const MAX_BACKUP_BYTES = 5 * 1024 * 1024; // 5 MB
+export const MAX_CUSTOM_RINGTONE_BYTES = 2 * 1024 * 1024;
+export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
 const hexSchema = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 
@@ -203,11 +203,6 @@ const SAFE_THEME_ASSET_RE = /^\/themes\/[A-Za-z0-9._-]{1,120}$/;
 const SAFE_RASTER_DATA_URL_RE = /^data:image\/(png|jpeg|webp|avif|gif);base64,[A-Za-z0-9+/=]+$/;
 const SAFE_POSTER_DATA_URL_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
 
-/**
- * Restricts background sources to local IndexedDB blobs, built-in `/themes/` assets,
- * built-in preset keys, or safe raster data URLs. Blocks external HTTP(S) URLs to prevent
- * IP-tracking or untrusted remote asset loading from imported backup/theme JSON files.
- */
 export function isSafeThemeBackgroundSource(
   kind: 'none' | 'image' | 'video' | 'preset',
   source: string,
@@ -469,7 +464,6 @@ export function loadPersistedState(now: Date = new Date()): {
     if (validation.ok && validation.data) {
       return { data: validation.data, corruptedRecovered: false };
     }
-    // Corrupt data: keep a backup copy under a separate key and recover cleanly
     window.localStorage.setItem(`${STORAGE_KEY}:corrupt_backup`, raw);
     const empty = createEmptyAppData(true);
     savePersistedState(empty);
@@ -612,7 +606,6 @@ export function saveCustomRingtone(data: CustomRingtoneData): { ok: boolean; err
   if (!data.dataUrl.startsWith('data:audio/')) {
     return { ok: false, error: 'Tệp không phải định dạng âm thanh hợp lệ.' };
   }
-  // Base64 overhead ~4/3; check approximate size
   if (data.dataUrl.length > MAX_CUSTOM_RINGTONE_BYTES * 1.45) {
     return { ok: false, error: 'Tệp âm thanh vượt quá giới hạn 2MB.' };
   }

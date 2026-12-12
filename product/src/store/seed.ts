@@ -80,9 +80,6 @@ export function createEmptyAppData(seeded = true): PersistedAppData {
   };
 }
 
-/**
- * Materializes the demo-seed.json dataset relative to Monday of the current Vietnam week.
- */
 export function createDemoSeedData(now: Date = new Date()): PersistedAppData {
   const vnNow = getVietnamNow(now);
   const monday = getMondayOfWeek(vnNow.dateStr);

@@ -59,7 +59,6 @@ export interface ToastInfo {
 }
 
 export interface AppState extends PersistedAppData {
-  // Ephemeral UI state (not persisted)
   selectedWeek: string;
   corruptedRecovered: boolean;
   undoStack: UndoEntry[];
@@ -71,10 +70,8 @@ export interface AppState extends PersistedAppData {
   timer: FocusTimerState;
   timerWidgetOpen: boolean;
   timerExpanded: boolean;
-  /** Ephemeral draft theme being edited in Theme Studio (not persisted) */
   previewTheme: Theme | null;
 
-  // Navigation / UI helpers
   setPreviewTheme: (theme: Theme | null) => void;
   setSelectedWeek: (weekMonday: string) => void;
   setQuickAddModalOpen: (open: boolean) => void;
@@ -85,7 +82,6 @@ export interface AppState extends PersistedAppData {
   dismissToast: () => void;
   undo: () => void;
 
-  // Focus Timer / Pomodoro
   setTimerWidgetOpen: (open: boolean) => void;
   setTimerExpanded: (expanded: boolean) => void;
   startTimerForTask: (taskId: string, mode?: FocusTimerMode) => void;
@@ -98,24 +94,20 @@ export interface AppState extends PersistedAppData {
   resetTimer: () => void;
   updateTimerConfig: (patch: Partial<FocusTimerState>) => void;
 
-  // Projects
   addProject: (project: Omit<Project, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }) => Project;
   updateProject: (id: string, patch: Partial<Project>) => void;
   deleteProject: (id: string) => void;
 
-  // Events
   addEvent: (ev: Omit<CalendarEvent, 'id'> & { id?: string }) => CalendarEvent;
   updateEvent: (id: string, patch: Partial<CalendarEvent>) => void;
   deleteEvent: (id: string) => void;
   duplicateEvent: (id: string) => CalendarEvent | null;
 
-  // Weekly Recurrence Rules & Exceptions
   addWeeklyRule: (rule: Omit<WeeklyRule, 'id'> & { id?: string }) => WeeklyRule;
   updateWeeklyRule: (id: string, patch: Partial<WeeklyRule>) => void;
   deleteWeeklyRule: (id: string) => void;
   upsertEventException: (exc: EventException) => void;
 
-  // Day Templates & Linked Assignments
   addTemplate: (tpl: DayTemplate) => void;
   updateTemplate: (id: string, patch: Partial<DayTemplate>) => void;
   deleteTemplate: (id: string) => void;
@@ -124,10 +116,8 @@ export interface AppState extends PersistedAppData {
   upsertTemplateException: (exc: TemplateException) => void;
   unlinkTemplateDate: (assignmentId: string, date: string, materializedEventsOnDate: CalendarEvent[]) => void;
 
-  // Copy commit
   applyCopyPlan: (plan: CopyPlanResult, label: string) => void;
 
-  // Tasks
   addTask: (task: Omit<Task, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }) => Task;
   updateTask: (id: string, patch: Partial<Task>) => void;
   deleteTask: (id: string, deleteLinkedEvents: boolean) => void;
@@ -136,42 +126,35 @@ export interface AppState extends PersistedAppData {
   addSubtask: (taskId: string, title: string) => void;
   deleteSubtask: (taskId: string, subtaskId: string) => void;
 
-  // Notes
   addNote: (note: Omit<Note, 'id' | 'updatedAt'> & { id?: string }) => Note;
   updateNote: (id: string, patch: Partial<Note>) => void;
   deleteNote: (id: string) => void;
   togglePinNote: (id: string) => void;
 
-  // Goals
   addGoal: (goal: Omit<Goal, 'id'> & { id?: string }) => Goal;
   updateGoal: (id: string, patch: Partial<Goal>) => void;
   deleteGoal: (id: string) => void;
   incrementGoalCount: (id: string, delta: number) => void;
 
-  // TimeLogs
   addTimeLog: (log: Omit<TimeLog, 'id'> & { id?: string }) => TimeLog;
   updateTimeLog: (id: string, patch: Partial<TimeLog>) => void;
   deleteTimeLog: (id: string) => void;
 
-  // Holidays
   loadHolidaysForYear: (year: number, forceRefresh?: boolean) => Promise<void>;
   addManualHoliday: (holiday: Omit<Holiday, 'id'> & { id?: string }) => Holiday;
   updateManualHoliday: (id: string, patch: Partial<Holiday>) => void;
   deleteManualHoliday: (id: string) => void;
 
-  // Categories
   addCategory: (cat: Omit<Category, 'id'> & { id?: string }) => Category;
   updateCategory: (id: string, patch: Partial<Category>) => void;
   deleteCategory: (id: string) => void;
 
-  // Themes & Settings
   setThemeMode: (mode: ThemeMode) => void;
   setActiveThemeId: (mode: 'light' | 'dark', themeId: string) => void;
   saveTheme: (theme: Theme) => void;
   deleteTheme: (themeId: string) => void;
   updateSettings: (patch: Partial<AppSettings>) => void;
 
-  // Backup / Reset
   restoreBackup: (data: PersistedAppData) => void;
   resetToDemo: () => void;
   clearAllData: () => void;
@@ -262,13 +245,11 @@ export const useAppStore = create<AppState>((set, get) => {
     setTimerWidgetOpen: (open) => set({ timerWidgetOpen: open }),
     setTimerExpanded: (expanded) => set({ timerExpanded: expanded }),
 
-    // --- FOCUS TIMER / POMODORO ---
     startTimerForTask: (taskId, mode) => {
       const state = get();
       const task = state.tasks.find((t) => t.id === taskId);
       if (!task) return;
 
-      // If same task is paused, just resume
       if (state.timer.taskId === taskId && state.timer.status === 'paused') {
         if (mode && mode !== state.timer.mode) {
           setTimerState((prev) => ({ ...prev, mode }));
@@ -278,7 +259,6 @@ export const useAppStore = create<AppState>((set, get) => {
         return;
       }
 
-      // If another focus session was active with >= 60s, save it before switching
       if (
         state.timer.status !== 'idle' &&
         state.timer.phase === 'focus' &&
@@ -469,7 +449,6 @@ export const useAppStore = create<AppState>((set, get) => {
       }));
     },
 
-    // --- PROJECTS ---
     addProject: (project) => {
       const nowIso = getVietnamNow().iso;
       const created: Project = {
@@ -566,7 +545,6 @@ export const useAppStore = create<AppState>((set, get) => {
       });
     },
 
-    // --- EVENTS ---
     addEvent: (ev) => {
       const created: CalendarEvent = { ...ev, id: ev.id ?? generateId('ev') };
       commit((s) => ({ events: [...s.events, created] }), `Thêm lịch "${created.title}"`);
@@ -600,7 +578,6 @@ export const useAppStore = create<AppState>((set, get) => {
       return copy;
     },
 
-    // --- WEEKLY RULES ---
     addWeeklyRule: (rule) => {
       const created: WeeklyRule = { ...rule, id: rule.id ?? generateId('rule') };
       commit((s) => ({ weeklyRules: [...s.weeklyRules, created] }), `Tạo lịch lặp "${created.title}"`);
@@ -638,7 +615,6 @@ export const useAppStore = create<AppState>((set, get) => {
       }, 'Cập nhật buổi lặp');
     },
 
-    // --- TEMPLATES ---
     addTemplate: (tpl) => {
       commit((s) => ({ templates: [...s.templates, tpl] }), `Tạo mẫu ngày "${tpl.name}"`);
     },
@@ -729,7 +705,6 @@ export const useAppStore = create<AppState>((set, get) => {
       }, 'Tách ngày khỏi mẫu lịch');
     },
 
-    // --- COPY COMMIT ---
     applyCopyPlan: (plan, label) => {
       commit((s) => {
         const delSet = new Set(plan.deleteEventIds);
@@ -764,7 +739,6 @@ export const useAppStore = create<AppState>((set, get) => {
       }, label);
     },
 
-    // --- TASKS ---
     addTask: (task) => {
       const nowIso = getVietnamNow().iso;
       const created: Task = {
@@ -858,7 +832,6 @@ export const useAppStore = create<AppState>((set, get) => {
       }));
     },
 
-    // --- NOTES ---
     addNote: (note) => {
       const nowIso = getVietnamNow().iso;
       const created: Note = {
@@ -884,7 +857,6 @@ export const useAppStore = create<AppState>((set, get) => {
       }));
     },
 
-    // --- GOALS ---
     addGoal: (goal) => {
       const created: Goal = { ...goal, id: goal.id ?? generateId('goal') };
       commit((s) => ({ goals: [...s.goals, created] }), `Thêm mục tiêu "${created.title}"`);
@@ -907,7 +879,6 @@ export const useAppStore = create<AppState>((set, get) => {
       }));
     },
 
-    // --- TIME LOGS ---
     addTimeLog: (log) => {
       const created: TimeLog = { ...log, id: log.id ?? generateId('log') };
       commit((s) => ({ timeLogs: [created, ...s.timeLogs] }), 'Ghi nhận thời gian');
@@ -923,7 +894,6 @@ export const useAppStore = create<AppState>((set, get) => {
       commit((s) => ({ timeLogs: s.timeLogs.filter((l) => l.id !== id) }), 'Xóa log thời gian');
     },
 
-    // --- HOLIDAYS ---
     loadHolidaysForYear: async (year, forceRefresh = false) => {
       const state = get();
       const schedule = state.settings.holidaySchedule ?? 'nha_nuoc';
@@ -973,7 +943,6 @@ export const useAppStore = create<AppState>((set, get) => {
       );
     },
 
-    // --- CATEGORIES ---
     addCategory: (cat) => {
       const created: Category = { ...cat, id: cat.id ?? generateId('cat') };
       commit((s) => ({ categories: [...s.categories, created] }), `Thêm danh mục "${created.name}"`);
@@ -1001,7 +970,6 @@ export const useAppStore = create<AppState>((set, get) => {
       );
     },
 
-    // --- THEMES & SETTINGS ---
     setThemeMode: (mode) => {
       commit((s) => ({ settings: { ...s.settings, themeMode: mode } }));
     },
@@ -1043,7 +1011,6 @@ export const useAppStore = create<AppState>((set, get) => {
       commit((s) => ({ settings: { ...s.settings, ...patch } }));
     },
 
-    // --- BACKUP / RESET ---
     restoreBackup: (data) => {
       commit(() => data, 'Khôi phục bản sao lưu');
     },

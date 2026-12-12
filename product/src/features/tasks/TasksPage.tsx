@@ -81,7 +81,6 @@ export function TasksPage() {
   const [sortBy, setSortBy] = useState<TaskSort>('priority');
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(tasks[0]?.id ?? null);
 
-  // Create task modal
   const [createOpen, setCreateOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newCat, setNewCat] = useState(categories[0]?.id ?? 'work');
@@ -92,19 +91,15 @@ export function TasksPage() {
   const [newEstimate, setNewEstimate] = useState('60');
   const [newDesc, setNewDesc] = useState('');
 
-  // Detail draft state
   const [newSubtaskText, setNewSubtaskText] = useState('');
 
-  // Schedule modal for selected task
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
 
-  // Log time modal
   const [logModalOpen, setLogModalOpen] = useState(false);
   const [logDate, setLogDate] = useState(() => getVietnamNow().dateStr);
   const [logStart, setLogStart] = useState('19:00');
   const [logDuration, setLogDuration] = useState(60);
 
-  // Delete confirmation modal
   const [deleteConfirmTask, setDeleteConfirmTask] = useState<Task | null>(null);
 
   useEffect(() => {
@@ -288,7 +283,6 @@ export function TasksPage() {
 
   return (
     <div className="space-y-6 wf-enter">
-      {/* Header */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-[28px] font-medium leading-[1.15] tracking-[-0.02em]">
@@ -331,7 +325,6 @@ export function TasksPage() {
         </div>
       </header>
 
-      {/* Project Progress Strip */}
       {activeProjectsWithStats.length > 0 && (
         <section aria-label="Tiến độ dự án" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {activeProjectsWithStats.map(({ project, total, done, percent }) => {
@@ -384,11 +377,8 @@ export function TasksPage() {
         </section>
       )}
 
-      {/* Main Split Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Task List Panel */}
         <div className={`wf-card p-5 space-y-4 ${selectedTask ? 'lg:col-span-8' : 'lg:col-span-12'}`}>
-          {/* Filter Tabs */}
           <div className="wf-segmented flex-wrap" role="tablist" aria-label="Bộ lọc công việc">
             {(
               [
@@ -416,7 +406,6 @@ export function TasksPage() {
             })}
           </div>
 
-          {/* Search, Project Filter, Group & Sort */}
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
               <Search
@@ -486,7 +475,6 @@ export function TasksPage() {
             </button>
           </div>
 
-          {/* List Header */}
           <div
             className="hidden sm:grid sm:grid-cols-12 px-3 py-1.5 text-xs font-normal border-b"
             style={{ color: 'var(--wf-muted)', borderColor: 'var(--wf-border)' }}
@@ -496,7 +484,6 @@ export function TasksPage() {
             <div className="col-span-2 text-right">Deadline</div>
           </div>
 
-          {/* Task Rows */}
           {filteredTasks.length === 0 ? (
             <div className="py-10 text-center space-y-3">
               <p className="text-sm" style={{ color: 'var(--wf-muted)' }}>
@@ -723,7 +710,6 @@ export function TasksPage() {
           })()}
         </div>
 
-        {/* Task Detail Panel */}
         {selectedTask && (
           <div className="wf-card p-5 lg:col-span-4 space-y-4 sticky top-6">
             <div className="flex items-start justify-between gap-2">
@@ -749,7 +735,6 @@ export function TasksPage() {
               </button>
             </div>
 
-            {/* Status */}
             <div>
               <label className="block text-xs mb-1" style={{ color: 'var(--wf-muted)' }}>
                 Trạng thái
@@ -767,7 +752,6 @@ export function TasksPage() {
               </select>
             </div>
 
-            {/* Priority & Category */}
             <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label className="block text-xs mb-1" style={{ color: 'var(--wf-muted)' }}>
@@ -805,7 +789,6 @@ export function TasksPage() {
               </div>
             </div>
 
-            {/* Project */}
             <div>
               <label className="block text-xs mb-1" style={{ color: 'var(--wf-muted)' }}>
                 Dự án
@@ -826,7 +809,6 @@ export function TasksPage() {
               </select>
             </div>
 
-            {/* Deadline & Estimate */}
             <div className="grid grid-cols-2 gap-2.5">
               <div>
                 <label className="block text-xs mb-1" style={{ color: 'var(--wf-muted)' }}>
@@ -867,7 +849,6 @@ export function TasksPage() {
               </div>
             </div>
 
-            {/* Progress */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold">Tiến độ</span>
@@ -905,7 +886,6 @@ export function TasksPage() {
               )}
             </div>
 
-            {/* Subtasks */}
             <div className="space-y-2">
               <div className="text-xs font-semibold">Công việc con</div>
               {selectedTask.subtasks.map((st) => (
@@ -953,7 +933,6 @@ export function TasksPage() {
               </form>
             </div>
 
-            {/* Linked Calendar Sessions */}
             {linkedEventsForSelected.length > 0 && (
               <div className="space-y-1.5">
                 <div className="text-xs font-semibold">
@@ -982,7 +961,6 @@ export function TasksPage() {
               </div>
             )}
 
-            {/* Actions */}
             <div className="space-y-2 pt-2 border-t" style={{ borderColor: 'var(--wf-border)' }}>
               <button
                 type="button"
@@ -1038,7 +1016,6 @@ export function TasksPage() {
         )}
       </div>
 
-      {/* Create Task Modal */}
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
@@ -1172,7 +1149,6 @@ export function TasksPage() {
         </form>
       </Modal>
 
-      {/* Schedule Task to Calendar Modal */}
       {selectedTask && (
         <EventEditorModal
           open={scheduleModalOpen}
@@ -1195,7 +1171,6 @@ export function TasksPage() {
         />
       )}
 
-      {/* Quick Time Log Modal */}
       <Modal
         open={logModalOpen}
         onClose={() => setLogModalOpen(false)}
@@ -1256,7 +1231,6 @@ export function TasksPage() {
         </form>
       </Modal>
 
-      {/* Delete Confirmation Modal with Linked Events Policy */}
       <Modal
         open={Boolean(deleteConfirmTask)}
         onClose={() => setDeleteConfirmTask(null)}

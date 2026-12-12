@@ -9,7 +9,7 @@ import { lunarToSolar } from '@/services/lunarProvider';
 import { API_ENDPOINTS, API_TIMEOUTS_MS } from '@/api/config';
 import { createTimeoutSignal } from '@/api/httpClient';
 
-export const HOLIDAY_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+export const HOLIDAY_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export const HOLIDAY_SCHEDULE_LABELS: Record<HolidayScheduleGroup, string> = {
   nha_nuoc: 'Cơ quan nhà nước (nghỉ T7, CN & hoán đổi)',
@@ -17,7 +17,6 @@ export const HOLIDAY_SCHEDULE_LABELS: Record<HolidayScheduleGroup, string> = {
   doanh_nghiep_cn: 'Doanh nghiệp chỉ nghỉ CN',
 };
 
-// --- Zod schemas for live provider responses ---
 
 const dorabotSwapSchema = z.object({
   nghi: z.string(),
@@ -67,9 +66,6 @@ export interface HolidayFetchFn {
   (input: string, init?: RequestInit): Promise<Response>;
 }
 
-/**
- * Translate common English holiday names from OpenWorkdays into natural Vietnamese.
- */
 export function translateHolidayNameToVi(englishName: string): string {
   const lower = englishName.toLowerCase();
   if (lower.includes("new year's day")) return 'Tết Dương lịch';
@@ -94,10 +90,6 @@ export function translateHolidayNameToVi(englishName: string): string {
   return englishName;
 }
 
-/**
- * Compute Vietnam fixed & lunar dates locally (UTC+7).
- * Clearly marked as estimated/offline so unofficial schedules are never misrepresented as official decrees.
- */
 export function computeLocalVietnamHolidays(year: number): Holiday[] {
   const items: Holiday[] = [
     {
@@ -198,9 +190,6 @@ export function deduplicateHolidays(holidays: Holiday[]): Holiday[] {
   return Array.from(seen.values()).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/**
- * Primary Adapter: Dorabot API (https://dorabot.io/lich-am/api/ngay-le.php?nam=YEAR&doi_tuong=SCHEDULE)
- */
 export function parseDorabotPayload(payload: unknown, year: number): Holiday[] {
   const parsed = dorabotResponseSchema.safeParse(payload);
   if (!parsed.success || !parsed.data.thanh_cong) {
@@ -261,7 +250,6 @@ export function parseDorabotPayload(payload: unknown, year: number): Holiday[] {
     }
   }
 
-  // Add Mid-Autumn observance (15/8 lunar) for cultural completeness
   const midAutumnDate = lunarToSolar(15, 8, year, false);
   if (midAutumnDate && midAutumnDate.startsWith(`${year}-`)) {
     result.push({
@@ -279,9 +267,6 @@ export function parseDorabotPayload(payload: unknown, year: number): Holiday[] {
   return deduplicateHolidays(result);
 }
 
-/**
- * Secondary Adapter: OpenWorkdays API (https://openworkdays.com/api/v1/vn/YEAR.json)
- */
 export function parseOpenWorkdaysPayload(payload: unknown, year: number): Holiday[] {
   const parsed = openWorkdaysResponseSchema.safeParse(payload);
   if (!parsed.success) {
@@ -328,13 +313,6 @@ async function fetchJsonWithTimeout(url: string, fetchImpl: HolidayFetchFn): Pro
   }
 }
 
-/**
- * Multi-provider Vietnam Holiday Service:
- * 1. Primary: Dorabot API (supports schedule group: nha_nuoc / doanh_nghiep_t7cn / doanh_nghiep_cn)
- * 2. Secondary: OpenWorkdays API
- * 3. Previous Valid Cache (if provided & matches year)
- * 4. Bundled Offline Fallback (fixed + UTC+7 lunar dates)
- */
 export async function fetchVietnamHolidays(
   year: number,
   fetchImpl: HolidayFetchFn = fetch,
@@ -347,7 +325,6 @@ export async function fetchVietnamHolidays(
   const nowIso = new Date().toISOString();
   const errors: string[] = [];
 
-  // 1. Primary: Dorabot
   try {
     const dorabotUrl = API_ENDPOINTS.holidays.dorabot(year, schedule);
     const raw = await fetchJsonWithTimeout(dorabotUrl, fetchImpl);
@@ -367,7 +344,6 @@ export async function fetchVietnamHolidays(
     errors.push(`Dorabot: ${err instanceof Error ? err.message : 'Lỗi kết nối'}`);
   }
 
-  // 2. Secondary: OpenWorkdays
   try {
     const owUrl = API_ENDPOINTS.holidays.openWorkdays(year);
     const raw = await fetchJsonWithTimeout(owUrl, fetchImpl);
@@ -388,7 +364,6 @@ export async function fetchVietnamHolidays(
     errors.push(`OpenWorkdays: ${err instanceof Error ? err.message : 'Lỗi kết nối'}`);
   }
 
-  // 3. Previous valid cache if available
   if (
     options?.previousValidCache &&
     options.previousValidCache.year === year &&
@@ -401,7 +376,6 @@ export async function fetchVietnamHolidays(
     };
   }
 
-  // 4. Offline Fallback
   return {
     year,
     schedule,

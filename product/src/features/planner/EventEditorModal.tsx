@@ -84,7 +84,6 @@ export function EventEditorModal({
   const [description, setDescription] = useState('');
   const [reminderMinutes, setReminderMinutes] = useState('');
 
-  // Recurrence fields
   const [isRecurring, setIsRecurring] = useState(false);
   const [weekdays, setWeekdays] = useState<number[]>([1]);
   const [intervalWeeks, setIntervalWeeks] = useState(1);
@@ -92,7 +91,6 @@ export function EventEditorModal({
   const [count, setCount] = useState('');
   const [skipConfirmedLeave, setSkipConfirmedLeave] = useState(false);
 
-  // Scope for editing series / template
   const [editScope, setEditScope] = useState<'occurrence' | 'series'>('occurrence');
   const [error, setError] = useState('');
 
@@ -178,7 +176,6 @@ export function EventEditorModal({
     weeklyRules,
   ]);
 
-  // Conflict preview
   const overlappingEvents = useMemo(() => {
     if (!open || allDay || !busy) return [];
     try {
@@ -255,7 +252,7 @@ export function EventEditorModal({
         return;
       }
       startVal = startDate;
-      endVal = addDaysToDateOnly(endDate, 1); // exclusive end date
+      endVal = addDaysToDateOnly(endDate, 1);
     } else {
       startVal = toVietnamIso(startDate, startTime);
       endVal = toVietnamIso(endDate, endTime);
@@ -270,7 +267,6 @@ export function EventEditorModal({
 
     const rem = reminderMinutes.trim() ? Number(reminderMinutes) : undefined;
 
-    // Case 1: Editing existing rule occurrence
     if (editingEvent && editingEvent.sourceType === 'rule' && editingEvent.seriesId) {
       if (editScope === 'occurrence' && editingEvent.occurrenceDate) {
         upsertEventException({
@@ -313,7 +309,6 @@ export function EventEditorModal({
       return;
     }
 
-    // Case 2: Editing template occurrence
     if (
       editingEvent &&
       editingEvent.sourceType === 'template' &&
@@ -341,7 +336,6 @@ export function EventEditorModal({
       return;
     }
 
-    // Case 3: Editing standalone event
     if (editingEvent && editingEvent.sourceType === 'event') {
       updateEvent(editingEvent.id, {
         title: trimmed,
@@ -360,7 +354,6 @@ export function EventEditorModal({
       return;
     }
 
-    // Case 4: Creating new recurring weekly rule
     if (isRecurring && !allDay) {
       addWeeklyRule({
         title: trimmed,
@@ -383,7 +376,6 @@ export function EventEditorModal({
       return;
     }
 
-    // Case 5: Creating new standalone event
     addEvent({
       title: trimmed,
       categoryId,
@@ -611,7 +603,6 @@ export function EventEditorModal({
           </div>
         )}
 
-        {/* Recurrence toggle for new events or series edit */}
         {((!editingEvent && !allDay) ||
           (editingEvent?.sourceType === 'rule' && editScope === 'series')) && (
           <div className="wf-card-muted p-3.5 space-y-3">

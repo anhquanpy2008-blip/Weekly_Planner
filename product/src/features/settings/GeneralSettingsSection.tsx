@@ -42,7 +42,6 @@ export function GeneralSettingsSection() {
 
   return (
     <div className="space-y-5">
-      {/* Display Hours & Default Priority */}
       <div className="wf-card p-5 space-y-4">
         <h2 className="text-base font-bold">Hiển thị lịch &amp; Công việc</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -105,7 +104,6 @@ export function GeneralSettingsSection() {
         </div>
       </div>
 
-      {/* Availability Windows */}
       <div className="wf-card p-5 space-y-3">
         <div>
           <h2 className="text-base font-bold">Khung giờ hoạt động hàng ngày (tính thời gian trống)</h2>
@@ -142,7 +140,6 @@ export function GeneralSettingsSection() {
         </div>
       </div>
 
-      {/* Categories */}
       <div className="wf-card p-5 space-y-4">
         <h2 className="text-base font-bold">Danh mục hoạt động</h2>
         <form onSubmit={handleAddCategory} className="flex flex-wrap gap-2">

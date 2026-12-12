@@ -17,18 +17,18 @@ export interface EventConflictInfo {
 }
 
 export interface ImportRecurrence {
-  weekdays: number[]; // ISO 1=Mon..7=Sun
+  weekdays: number[];
   intervalWeeks: number;
-  untilDate?: string; // YYYY-MM-DD
+  untilDate?: string;
 }
 
 export interface ImportEventDraft {
   tempId: string;
   selected: boolean;
   title: string;
-  date: string; // YYYY-MM-DD
-  startTime: string; // HH:mm
-  endTime: string; // HH:mm
+  date: string;
+  startTime: string;
+  endTime: string;
   allDay: boolean;
   categoryKind: CategoryKind;
   description?: string;
@@ -42,8 +42,8 @@ export interface ImportTaskDraft {
   tempId: string;
   selected: boolean;
   title: string;
-  dueDate?: string; // YYYY-MM-DD
-  dueTime?: string; // HH:mm
+  dueDate?: string;
+  dueTime?: string;
   priority: Priority;
   categoryKind: CategoryKind;
   estimateMinutes?: number;
@@ -56,7 +56,7 @@ export interface ImportNoteDraft {
   selected: boolean;
   title: string;
   body: string;
-  date?: string; // YYYY-MM-DD
+  date?: string;
   tags: string[];
 }
 
@@ -71,7 +71,7 @@ export interface SmartParseResult {
 }
 
 export interface ParseContext {
-  selectedWeekStart: string; // Monday YYYY-MM-DD
-  todayDate: string; // YYYY-MM-DD
+  selectedWeekStart: string;
+  todayDate: string;
   timeZone: 'Asia/Ho_Chi_Minh';
 }

@@ -55,11 +55,9 @@ const MIN_EXPANDED_HEIGHT = 280;
 const VIEWPORT_MARGIN = 8;
 
 interface TimerLayout {
-  /** null means anchor to bottom-right by default */
   x: number | null;
   y: number | null;
   width: number;
-  /** null means auto height */
   height: number | null;
 }
 
@@ -146,7 +144,6 @@ export function FocusTimerBar() {
     saveTimerLayout(layout);
   }, [layout]);
 
-  // Keep dragged widget inside viewport on window resize
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const clampToViewport = () => {
@@ -492,14 +489,12 @@ export function FocusTimerBar() {
         boxShadow: 'var(--wf-shadow-float)',
       }}
     >
-      {/* Left Resize Handle */}
       <div
         onPointerDown={(e) => handleResizeStart('left', e)}
         title="Kéo để thay đổi chiều rộng"
         aria-hidden="true"
         className="absolute left-0 top-3 bottom-3 w-1.5 cursor-ew-resize z-10 rounded-l-2xl hover:bg-[var(--wf-primary)]/20"
       />
-      {/* Right Resize Handle */}
       <div
         onPointerDown={(e) => handleResizeStart('right', e)}
         title="Kéo để thay đổi chiều rộng"
@@ -507,7 +502,6 @@ export function FocusTimerBar() {
         className="absolute right-0 top-3 bottom-3 w-1.5 cursor-ew-resize z-10 rounded-r-2xl hover:bg-[var(--wf-primary)]/20"
       />
 
-      {/* Draggable Compact Header Bar */}
       <div
         onPointerDown={handleDragStart}
         onDoubleClick={() => setTimerExpanded(!timerExpanded)}
@@ -640,7 +634,6 @@ export function FocusTimerBar() {
         </div>
       </div>
 
-      {/* Pomodoro Progress Strip */}
       {timer.mode === 'pomodoro' && (
         <div
           className="h-1 w-full overflow-hidden shrink-0"
@@ -656,13 +649,11 @@ export function FocusTimerBar() {
         </div>
       )}
 
-      {/* Expanded Controls */}
       {timerExpanded && (
         <div
           className="p-3.5 border-t space-y-3 text-xs overflow-y-auto flex-1 min-h-0"
           style={{ borderColor: 'var(--wf-border)' }}
         >
-          {/* Mode Switch */}
           <div className="wf-segmented grid grid-cols-2 w-full">
             <button
               type="button"
@@ -698,7 +689,6 @@ export function FocusTimerBar() {
             </button>
           </div>
 
-          {/* Pomodoro Presets */}
           {timer.mode === 'pomodoro' && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -776,7 +766,6 @@ export function FocusTimerBar() {
             </div>
           )}
 
-          {/* Task & Category binding */}
           <div className="space-y-2">
             <label className="block space-y-1">
               <span style={{ color: 'var(--wf-muted)' }}>Gắn với công việc</span>
@@ -819,7 +808,6 @@ export function FocusTimerBar() {
             )}
           </div>
 
-          {/* Ringtone & Windows Notification Settings */}
           <div
             className="pt-2.5 border-t space-y-2.5"
             style={{ borderColor: 'var(--wf-border)' }}
@@ -942,7 +930,6 @@ export function FocusTimerBar() {
               </div>
             </div>
 
-            {/* Windows Desktop Notification Toggle */}
             <div className="flex items-center justify-between gap-2 pt-1">
               <button
                 type="button"
@@ -988,7 +975,6 @@ export function FocusTimerBar() {
             </div>
           </div>
 
-          {/* Secondary Actions */}
           <div
             className="flex items-center justify-between pt-2 border-t"
             style={{ borderColor: 'var(--wf-border)' }}
@@ -1033,7 +1019,6 @@ export function FocusTimerBar() {
         </div>
       )}
 
-      {/* Bottom & Corner Resize Handles (when expanded) */}
       {timerExpanded && (
         <>
           <div

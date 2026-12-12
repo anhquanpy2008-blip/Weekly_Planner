@@ -14,16 +14,6 @@ import {
   readServerGroqConfig,
 } from '../_lib/groqServer';
 
-/**
- * POST /api/ai/smart-parse
- *
- * Dedicated Smart Input AI endpoint (NOT a generic LLM proxy).
- * - Builds the system prompt strictly on the server.
- * - Model is taken strictly from server env `GROQ_MODEL`.
- * - Enforces Content-Type, <= 16 KB body, <= 4000 char input, valid YYYY-MM-DD ctx,
- *   max_tokens <= 2048, 25s timeout, and 10 req/min/IP rate limit.
- * - Never exposes raw Groq error messages or API keys.
- */
 export async function POST(request: Request): Promise<Response> {
   const ip = getClientIp(request);
   const rl = checkAiRateLimit(ip);

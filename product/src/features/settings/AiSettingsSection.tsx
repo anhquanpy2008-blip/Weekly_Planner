@@ -46,7 +46,6 @@ export const AiSettingsSection: React.FC = () => {
 
   return (
     <div className="max-w-2xl">
-      {/* Status & Connection Test */}
       <div className="wf-card p-5 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-[15px] font-medium flex items-center gap-2">

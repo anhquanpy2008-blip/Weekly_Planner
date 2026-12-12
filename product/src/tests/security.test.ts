@@ -66,7 +66,6 @@ describe('Security Hardening', () => {
       const prev = env.GROQ_API_KEY;
       env.GROQ_API_KEY = 'mock_server_only_key';
       try {
-        // Non-JSON content-type -> 415
         const badCt = await smartParsePost(
           new Request('https://weekflow.app/api/ai/smart-parse', {
             method: 'POST',
@@ -76,7 +75,6 @@ describe('Security Hardening', () => {
         );
         expect(badCt.status).toBe(415);
 
-        // Input > 4000 chars -> 400
         const tooLongInput = await smartParsePost(
           new Request('https://weekflow.app/api/ai/smart-parse', {
             method: 'POST',
@@ -86,7 +84,6 @@ describe('Security Hardening', () => {
         );
         expect(tooLongInput.status).toBe(400);
 
-        // Body > 16 KB -> 413
         const tooBigBody = await smartParsePost(
           new Request('https://weekflow.app/api/ai/smart-parse', {
             method: 'POST',
@@ -100,7 +97,6 @@ describe('Security Hardening', () => {
         );
         expect(tooBigBody.status).toBe(413);
 
-        // Invalid date format -> 400
         const badCtx = await smartParsePost(
           new Request('https://weekflow.app/api/ai/smart-parse', {
             method: 'POST',
@@ -147,7 +143,6 @@ describe('Security Hardening', () => {
       expect(blocked.allowed).toBe(false);
       expect(blocked.retryAfterSec).toBeGreaterThan(0);
 
-      // Verify upstream raw Groq error body & key are NEVER leaked to caller
       const env = getServerEnv();
       const prevKey = env.GROQ_API_KEY;
       const prevModel = env.GROQ_MODEL;
@@ -181,7 +176,6 @@ describe('Security Hardening', () => {
         const json = JSON.parse(text) as { errorCode?: string };
         expect(json.errorCode).toBe('INVALID_KEY');
 
-        // Confirm upstream payload used server model & server-built system prompt & max_tokens <= 2048
         const [, init] = fetchSpy.mock.calls[0];
         const sent = JSON.parse(String(init?.body)) as {
           model: string;

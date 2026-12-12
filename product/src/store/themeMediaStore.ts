@@ -1,16 +1,10 @@
-/**
- * Local media storage for custom theme backgrounds (images & videos).
- * Uses IndexedDB to store raw Blobs without hitting localStorage's ~5MB quota
- * or incurring base64 size overhead, with an in-memory fallback for environments
- * without IndexedDB (e.g. unit tests / restricted contexts).
- */
 
 export const THEME_MEDIA_DB_NAME = 'weekflow-theme-media';
 export const THEME_MEDIA_STORE_NAME = 'media';
 export const THEME_MEDIA_IDB_PREFIX = 'idb:';
 
-export const MAX_IMAGE_BYTES = 8 * 1024 * 1024; // 8 MB
-export const MAX_VIDEO_BYTES = 15 * 1024 * 1024; // 15 MB
+export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+export const MAX_VIDEO_BYTES = 15 * 1024 * 1024;
 
 export const SUPPORTED_IMAGE_MIMES = new Set([
   'image/avif',
@@ -38,10 +32,6 @@ export interface ThemeMediaValidationResult {
   error?: string;
 }
 
-/**
- * Inspects file MIME type, size, and format to enforce performance guardrails.
- * Encourages MP4/WebM (<video>) or AVIF/WebP/SVG over heavy legacy GIFs.
- */
 export function validateThemeMediaFile(file: Pick<File, 'name' | 'type' | 'size'>): ThemeMediaValidationResult {
   const mime = (file.type || inferMimeFromName(file.name)).toLowerCase();
 
@@ -121,9 +111,6 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-/**
- * Detects whether a WebP file contains an ANIM chunk (Animated WebP) or an SVG has animation tags.
- */
 export async function detectAnimatedImage(file: File, mimeType: string): Promise<boolean> {
   if (mimeType === 'image/gif') return true;
   if (mimeType === 'image/webp') {
@@ -146,10 +133,6 @@ export async function detectAnimatedImage(file: File, mimeType: string): Promise
   return false;
 }
 
-/**
- * Extracts a lightweight static first-frame data URL (<= 640px wide) from a video or animated image.
- * Used as a static fallback when `prefers-reduced-motion: reduce` is active or when the user pauses animations.
- */
 export async function extractMediaPoster(
   file: File,
   kind: 'image' | 'video',
@@ -195,7 +178,6 @@ export async function extractMediaPoster(
       });
     }
 
-    // For animated raster images (GIF / animated WebP), drawing once to canvas freezes frame 0
     return await new Promise<string | undefined>((resolve) => {
       const img = new Image();
       const timer = window.setTimeout(() => resolve(undefined), 3000);
@@ -227,7 +209,6 @@ export async function extractMediaPoster(
   }
 }
 
-// --- IndexedDB + Memory Fallback ---
 
 const memoryBlobStore = new Map<string, Blob>();
 const objectUrlCache = new Map<string, string>();
@@ -263,7 +244,6 @@ export function extractMediaIdFromSource(source: string): string {
 export async function saveThemeMediaBlob(mediaId: string, blob: Blob): Promise<string> {
   memoryBlobStore.set(mediaId, blob);
 
-  // Invalidate any cached object URL for this id
   const prevUrl = objectUrlCache.get(mediaId);
   if (prevUrl && typeof URL !== 'undefined' && URL.revokeObjectURL) {
     URL.revokeObjectURL(prevUrl);
