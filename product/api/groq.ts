@@ -1,29 +1,11 @@
-/**
- * Vercel Function: Server-side proxy for Groq Cloud API.
- *
- * Security:
- * - Reads `GROQ_API_KEY` and `GROQ_MODEL` strictly from server `process.env`
- *   (NEVER exposed to the browser bundle via `VITE_*`).
- * - Enforces a per-IP sliding-window rate limit to protect quota.
- * - Validates request payload size, message count, roles, and temperature.
- *
- * Routes:
- * - GET  /api/groq           -> safe public config status (never returns key)
- * - GET  /api/groq?check=1   -> server-side connection + model availability check
- * - POST /api/groq           -> forwards structured JSON chat completion to Groq
- */
-
 const GROQ_CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const GROQ_MODELS_URL = 'https://api.groq.com/openai/v1/models';
 const DEFAULT_MODEL = 'qwen/qwen3.8-27b';
-
-const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
+const RATE_LIMIT_WINDOW_MS = 60_000; 
 const RATE_LIMIT_MAX_REQUESTS = 20;
 const MAX_BODY_CHARS = 32_000;
 const MAX_MESSAGES = 8;
 const ALLOWED_ROLES = new Set(['system', 'user', 'assistant']);
-
-// Per-instance sliding-window store (reset on cold start; complements Vercel WAF)
 const ipBuckets = new Map<string, number[]>();
 
 function jsonResponse(body: unknown, status = 200, extraHeaders?: Record<string, string>): Response {
