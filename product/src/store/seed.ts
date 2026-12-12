@@ -9,15 +9,15 @@ import type {
   Project,
   Task,
   TimeLog,
-} from '@/domain/types';
+} from '../domain/types';
 import {
   addDaysToDateOnly,
   addMinutesToIso,
   getMondayOfWeek,
   getVietnamNow,
   toVietnamIso,
-} from '@/domain/dateUtils';
-import { PRESET_THEMES } from '@/styles/tokens';
+} from '../domain/dateUtils';
+import { PRESET_THEMES } from '../styles/tokens';
 
 export const DEFAULT_CATEGORIES: Category[] = [
   { id: 'work', name: 'Công việc', kind: 'work', color: '#CFE5D6' },

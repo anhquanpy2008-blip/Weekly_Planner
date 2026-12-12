@@ -8,7 +8,7 @@ import type {
   Priority,
   Task,
   TimeLog,
-} from '@/domain/types';
+} from './types';
 import {
   addDaysToDateOnly,
   getMondayOfWeek,
@@ -18,13 +18,13 @@ import {
   parseEventTimeMs,
   vnDateEndMs,
   vnDateStartMs,
-} from '@/domain/dateUtils';
+} from './dateUtils';
 import {
   clipInterval,
   getFreeIntervalsForDay,
   mergeIntervals,
   totalIntervalMinutes,
-} from '@/domain/intervals';
+} from './intervals';
 
 export const PRIORITY_ORDER: Record<Priority, number> = {
   urgent: 0,

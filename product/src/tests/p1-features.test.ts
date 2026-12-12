@@ -14,14 +14,14 @@ import {
   MAX_RINGTONE_SECONDS,
   sendDesktopNotification,
 } from '@/domain/timerUtils';
+import { isBackupReminderDue } from '@/domain/backupReminder';
 import {
-  isBackupReminderDue,
-  pullBackupFromCloud,
-  pushBackupToCloud,
-  signInWithEmail,
-} from '@/api/supabaseApi';
+  createCloudAccount,
+  pullCloudSnapshot,
+  pushCloudSnapshot,
+} from '@/api/cloudSyncApi';
 
-describe('Part 1 Features: Focus Timer / Pomodoro, Projects, Backup Reminder & Supabase Sync', () => {
+describe('Part 1 Features: Focus Timer, Projects, Backup Reminder & Cloud Sync', () => {
   beforeEach(() => {
     window.localStorage.clear();
     useAppStore.getState().resetToDemo();
@@ -148,7 +148,7 @@ describe('Part 1 Features: Focus Timer / Pomodoro, Projects, Backup Reminder & S
     });
   });
 
-  describe('3. Periodic Backup Reminder & Supabase Cloud Sync', () => {
+  describe('3. Periodic Backup Reminder & Cloud Sync', () => {
     it('evaluates backup reminder due state accurately', () => {
       const nowMs = Date.parse('2026-12-10T10:00:00+07:00');
       expect(
@@ -200,29 +200,13 @@ describe('Part 1 Features: Focus Timer / Pomodoro, Projects, Backup Reminder & S
       ).toBe(false);
     });
 
-    it('authenticates, pushes, and pulls validated backups via Supabase REST API', async () => {
-      const creds = { url: 'https://demo.supabase.co', anonKey: 'anon-key-123' };
-
-      const mockSignInFetch = vi.fn().mockResolvedValue(
-        new Response(
-          JSON.stringify({
-            access_token: 'jwt-token',
-            refresh_token: 'refresh-token',
-            expires_in: 3600,
-            user: { id: 'user-uuid-1', email: 'test@weekflow.app' },
-          }),
-          { status: 200 },
-        ),
+    it('creates account, pushes, and pulls validated backups via /api/account and /api/sync', async () => {
+      const mockCreateFetch = vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ token: 'device_token_abc1234567890' }), { status: 201 }),
       );
-
-      const authRes = await signInWithEmail(
-        'test@weekflow.app',
-        'secret123',
-        mockSignInFetch as unknown as typeof fetch,
-        creds,
-      );
-      expect(authRes.ok).toBe(true);
-      if (!authRes.ok) return;
+      const acctRes = await createCloudAccount(mockCreateFetch as unknown as typeof fetch);
+      expect(acctRes.ok).toBe(true);
+      if (!acctRes.ok) return;
 
       const state = useAppStore.getState();
       const snapshot = {
@@ -246,35 +230,39 @@ describe('Part 1 Features: Focus Timer / Pomodoro, Projects, Backup Reminder & S
         holidayCache: state.holidayCache,
       };
 
-      const mockPushFetch = vi.fn().mockResolvedValue(new Response(null, { status: 201 }));
-      const pushRes = await pushBackupToCloud(
-        authRes.session,
+      const mockPushFetch = vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ updatedAt: '2026-12-10T10:00:00.000Z' }), { status: 200 }),
+      );
+      const pushRes = await pushCloudSnapshot(
+        acctRes.token,
         snapshot,
+        null,
         mockPushFetch as unknown as typeof fetch,
-        creds,
       );
       expect(pushRes.ok).toBe(true);
       expect(mockPushFetch).toHaveBeenCalledWith(
-        'https://demo.supabase.co/rest/v1/weekflow_backups?on_conflict=user_id',
+        '/api/sync',
         expect.objectContaining({
-          method: 'POST',
+          method: 'PUT',
           headers: expect.objectContaining({
-            Authorization: 'Bearer jwt-token',
-            apikey: 'anon-key-123',
+            Authorization: `Bearer ${acctRes.token}`,
           }),
         }),
       );
 
       const mockPullFetch = vi.fn().mockResolvedValue(
         new Response(
-          JSON.stringify([{ payload: snapshot, updated_at: '2026-12-10T10:00:00Z' }]),
+          JSON.stringify({
+            exists: true,
+            updatedAt: '2026-12-10T10:00:00.000Z',
+            payload: snapshot,
+          }),
           { status: 200 },
         ),
       );
-      const pullRes = await pullBackupFromCloud(
-        authRes.session,
+      const pullRes = await pullCloudSnapshot(
+        acctRes.token,
         mockPullFetch as unknown as typeof fetch,
-        creds,
       );
       expect(pullRes.ok).toBe(true);
       if (pullRes.ok) {

@@ -15,13 +15,6 @@ import {
 } from '@/store/persistence';
 import { createEmptyAppData } from '@/store/seed';
 import { PRESET_THEMES } from '@/styles/tokens';
-import {
-  isSupabaseSessionExpired,
-  loadSupabaseSession,
-  saveSupabaseSession,
-  refreshSupabaseSession,
-  type SupabaseSession,
-} from '@/api/supabaseApi';
 
 function getServerEnv(): Record<string, string | undefined> {
   const g = globalThis as { process?: { env: Record<string, string | undefined> } };
@@ -238,52 +231,6 @@ describe('Security Hardening', () => {
       (raw.settings as Record<string, unknown>).displayStartHour = 'not-a-number';
       const settingsRes = validateBackupJson(JSON.stringify(raw));
       expect(settingsRes.ok).toBe(false);
-    });
-  });
-
-  describe('3. Supabase Session Expiry & Refresh', () => {
-    it('detects expired sessions and clears stale sessions lacking a refresh token', () => {
-      const expired: SupabaseSession = {
-        accessToken: 'tok_old',
-        refreshToken: '',
-        expiresAtMs: Date.now() - 10_000,
-        userId: 'u1',
-        email: 'user@example.com',
-      };
-      expect(isSupabaseSessionExpired(expired)).toBe(true);
-      saveSupabaseSession(expired);
-      expect(loadSupabaseSession()).toBeNull();
-    });
-
-    it('refreshes an expired session using refreshToken', async () => {
-      const expiredWithRefresh: SupabaseSession = {
-        accessToken: 'tok_old',
-        refreshToken: 'ref_valid',
-        expiresAtMs: Date.now() - 10_000,
-        userId: 'u1',
-        email: 'user@example.com',
-      };
-
-      const fakeFetch: typeof fetch = async () =>
-        new Response(
-          JSON.stringify({
-            access_token: 'tok_new',
-            refresh_token: 'ref_new',
-            expires_in: 3600,
-            user: { id: 'u1', email: 'user@example.com' },
-          }),
-          { status: 200, headers: { 'Content-Type': 'application/json' } },
-        );
-
-      const res = await refreshSupabaseSession(expiredWithRefresh, fakeFetch, {
-        url: 'https://demo.supabase.co',
-        anonKey: 'anon_key',
-      });
-      expect(res.ok).toBe(true);
-      if (res.ok) {
-        expect(res.session.accessToken).toBe('tok_new');
-        expect(isSupabaseSessionExpired(res.session)).toBe(false);
-      }
     });
   });
 });

@@ -26,6 +26,7 @@ import { SmartInputDialog } from '@/features/smart-input/components/SmartInputDi
 import { FocusTimerBar } from '@/features/timer/FocusTimerBar';
 import { BackupReminderBanner } from '@/components/ui/BackupReminderBanner';
 import { ThemeBackdrop } from '@/components/theme/ThemeBackdrop';
+import { CloudSyncManager } from '@/features/sync/CloudSyncManager';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Tổng quan', icon: LayoutDashboard, end: true },
@@ -469,6 +470,7 @@ export function AppLayout() {
       <QuickAddModal />
       <SmartInputDialog />
       <FocusTimerBar />
+      <CloudSyncManager />
       <ToastBar />
     </div>
   );

@@ -1,4 +1,4 @@
-import type { Theme, ThemeTokens } from '@/domain/types';
+import type { Theme, ThemeTokens } from '../domain/types';
 
 export const PRESET_THEMES: Theme[] = [
   {

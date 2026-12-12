@@ -1,4 +1,4 @@
-import type { Availability, Holiday, Interval, MaterializedEvent } from '@/domain/types';
+import type { Availability, Holiday, Interval, MaterializedEvent } from './types';
 import {
   getIsoWeekday,
   MS_PER_MINUTE,
@@ -6,7 +6,7 @@ import {
   toVietnamIso,
   vnDateEndMs,
   vnDateStartMs,
-} from '@/domain/dateUtils';
+} from './dateUtils';
 
 export function intervalsOverlap(a: Interval, b: Interval): boolean {
   return a.startMs < b.endMs && b.startMs < a.endMs;

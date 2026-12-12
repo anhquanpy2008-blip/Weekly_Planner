@@ -4,7 +4,7 @@ import { Download, ShieldAlert, X } from 'lucide-react';
 import { useAppStore } from '@/store/appStore';
 import { exportBackupJson } from '@/store/persistence';
 import { getVietnamNow } from '@/domain/dateUtils';
-import { isBackupReminderDue } from '@/api/supabaseApi';
+import { isBackupReminderDue } from '@/domain/backupReminder';
 
 export function BackupReminderBanner() {
   const navigate = useNavigate();

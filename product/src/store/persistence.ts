@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import type { FocusTimerState, PersistedAppData } from '@/domain/types';
-import { createDemoSeedData, createEmptyAppData, DEFAULT_AVAILABILITY, DEFAULT_CATEGORIES, DEFAULT_SETTINGS } from '@/store/seed';
-import { PRESET_THEMES } from '@/styles/tokens';
+import type { FocusTimerState, PersistedAppData } from '../domain/types';
+import { createDemoSeedData, createEmptyAppData, DEFAULT_AVAILABILITY, DEFAULT_CATEGORIES, DEFAULT_SETTINGS } from './seed';
+import { PRESET_THEMES } from '../styles/tokens';
 
 export const STORAGE_KEY = 'weekflow:v1';
 export const TIMER_STORAGE_KEY = 'weekflow:timer:v1';
