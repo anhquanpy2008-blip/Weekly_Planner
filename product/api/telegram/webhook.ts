@@ -332,7 +332,8 @@ export async function POST(
   request: Request,
   options?: { fetchFn?: typeof fetch; nowDate?: Date },
 ): Promise<Response> {
-  const expectedSecret = getServerEnvValue('TELEGRAM_WEBHOOK_SECRET');
+  const expectedSecret =
+    getServerEnvValue('TELEGRAM_WEBHOOK_SECRET') || getServerEnvValue('TWS');
   const providedSecret = request.headers.get('x-telegram-bot-api-secret-token')?.trim() ?? '';
 
   if (!expectedSecret || !providedSecret || !timingSafeStringEqual(providedSecret, expectedSecret)) {

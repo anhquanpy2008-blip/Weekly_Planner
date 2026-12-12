@@ -86,8 +86,8 @@ export function readServerGroqConfig(): {
 } {
   const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process;
   const env = proc?.env ?? {};
-  const apiKey = (env.GROQ_API_KEY ?? '').trim();
-  const model = (env.GROQ_MODEL ?? '').trim() || DEFAULT_SERVER_GROQ_MODEL;
+  const apiKey = (env.GROQ_API_KEY ?? env.GAK ?? '').trim();
+  const model = (env.GROQ_MODEL ?? env.GM ?? '').trim() || DEFAULT_SERVER_GROQ_MODEL;
   const configured = apiKey.length > 0 && apiKey !== 'YOUR_GROQ_API_KEY';
   return { apiKey, model, configured };
 }

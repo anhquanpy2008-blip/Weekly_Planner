@@ -80,7 +80,7 @@ export async function sendTelegramMessage(
   htmlText: string,
   fetchFn: typeof fetch = fetch,
 ): Promise<{ ok: boolean; status: number }> {
-  const token = getServerEnvValue('TELEGRAM_BOT_TOKEN');
+  const token = getServerEnvValue('TELEGRAM_BOT_TOKEN') || getServerEnvValue('TBT');
   if (!token) {
     return { ok: false, status: 503 };
   }

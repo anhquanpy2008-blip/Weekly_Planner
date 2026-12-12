@@ -12,7 +12,9 @@ export async function POST(request: Request): Promise<Response> {
   const auth = await authenticateAccount(request);
   if (!auth.ok) return auth.response;
 
-  const botUsername = getServerEnvValue('TELEGRAM_BOT_USERNAME').replace(/^@+/, '');
+  const botUsername = (
+    getServerEnvValue('TELEGRAM_BOT_USERNAME') || getServerEnvValue('TBU')
+  ).replace(/^@+/, '');
   if (!botUsername) {
     return dbJsonResponse({ error: 'Telegram bot is not configured on the server' }, 503);
   }
