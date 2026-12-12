@@ -63,3 +63,23 @@ Quản lý danh sách đầu việc cần làm:
 - **Lịch & Khung giờ:** Chỉnh giờ bắt đầu/kết thúc hiển thị trên lịch, quản lý danh mục màu và khung giờ rảnh mặc định trong tuần.
 - **Ngày lễ & Âm lịch:** Bật/tắt hiển thị ngày Âm lịch, ngày lễ Việt Nam, tra cứu nhanh Dương lịch → Âm lịch và tự thêm ngày nghỉ cá nhân.
 - **Sao lưu & Dữ liệu:** Xuất/nhập bản sao lưu `.json` và bật nhắc sao lưu định kỳ.
+
+### 9. Đồng bộ đám mây & Telegram Bot
+Giúp đồng bộ dữ liệu giữa nhiều trình duyệt và xem lịch, nhận bản tin hằng ngày ngay trên Telegram:
+- **Cách bật & kết nối:**
+  1. Vào **Cài đặt → Đồng bộ đám mây** và bấm **Bật đồng bộ** (hệ thống tạo một **Mã khôi phục** riêng cho bạn — lưu mã này để khôi phục sang trình duyệt khác, không chia sẻ cho người lạ).
+  2. Bấm **Kết nối Telegram**, mở liên kết sang ứng dụng Telegram rồi bấm **Start** để hoàn tất liên kết.
+- **Danh sách lệnh của bot Telegram:**
+
+| Lệnh | Chức năng |
+|---|---|
+| `/start <code>` | Liên kết tài khoản (tự động gửi khi bấm nút Kết nối Telegram) |
+| `/now` hoặc `/baocao` | Gửi ngay bản tổng hợp đầy đủ (lịch, công việc, mục tiêu, ngày lễ) |
+| `/today`, `/tomorrow`, `/week` | Xem lịch hôm nay, ngày mai hoặc cả tuần |
+| `/next` | Xem sự kiện đang diễn ra và sự kiện tiếp theo |
+| `/tasks`, `/overdue`, `/deadlines` | Xem công việc đang mở, quá hạn hoặc có deadline trong 7 ngày tới |
+| `/goals`, `/stats` | Xem tiến độ mục tiêu tuần và thống kê tuần |
+| `/free` | Xem các khung giờ rảnh hôm nay |
+| `/notes`, `/holidays` | Xem ghi chú đã ghim và ngày lễ sắp tới |
+| `/settime 07:30`, `/pause`, `/resume` | Đổi giờ gửi bản tin hằng ngày, tạm dừng hoặc bật lại bản tin |
+| `/unlink`, `/help` | Hủy liên kết Telegram (không xóa dữ liệu web) hoặc xem trợ giúp |
