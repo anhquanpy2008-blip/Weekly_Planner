@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   AlignLeft,
@@ -30,7 +30,7 @@ import {
   parseIsoToVnLocal,
 } from '@/domain/dateUtils';
 import { formatLunarShort } from '@/services/lunarProvider';
-import { getGroqConfigStatus } from '@/api/groqApi';
+import { fetchGroqServerStatus, getGroqConfigStatus, type GroqConfigStatus } from '@/api/groqApi';
 import { getFreeIntervalsForDay, totalIntervalMinutes } from '@/domain/intervals';
 import { materializeEventsForRange } from '@/domain/recurrence';
 import {
@@ -48,7 +48,17 @@ import { PriorityBadge } from '@/components/ui/PriorityBadge';
 export function DashboardPage() {
   const navigate = useNavigate();
   const [quickSmartText, setQuickSmartText] = useState('');
-  const groqConfig = useMemo(() => getGroqConfigStatus(), []);
+  const [groqConfig, setGroqConfig] = useState<GroqConfigStatus>(() => getGroqConfigStatus());
+
+  useEffect(() => {
+    let active = true;
+    void fetchGroqServerStatus().then((status) => {
+      if (active) setGroqConfig(status);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const openSmartInput = useAppStore((s) => s.openSmartInput);
   const selectedWeek = useAppStore((s) => s.selectedWeek);
   const categories = useAppStore((s) => s.categories);

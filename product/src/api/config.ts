@@ -2,16 +2,16 @@
  * Centralized API endpoints, timeouts, and environment configuration.
  *
  * Security rule:
- * - This is the ONLY module in the application that reads API keys / external URLs
- *   from `import.meta.env`.
- * - Public status helpers NEVER return raw API keys or tokens.
+ * - Browser code NEVER reads or holds AI API keys or selects AI models via VITE_*.
+ * - AI calls go exclusively through same-origin server endpoints (`/api/ai/*`).
  * - All external endpoints use HTTPS.
  */
 
 export const API_ENDPOINTS = {
-  groq: {
-    proxy: '/api/groq',
-    check: '/api/groq?check=1',
+  ai: {
+    status: '/api/ai/status',
+    statusCheck: '/api/ai/status?check=1',
+    smartParse: '/api/ai/smart-parse',
     defaultModel: 'qwen/qwen3.8-27b',
   },
   holidays: {
@@ -28,19 +28,6 @@ export const API_TIMEOUTS_MS = {
   holidays: 8_000,
   supabase: 15_000,
 } as const;
-
-/**
- * Reads public Groq display settings (model name only).
- * API keys are NEVER read in browser code — `GROQ_API_KEY` lives strictly on the server (`/api/groq`).
- */
-export function readGroqEnv(override?: { model?: string }): {
-  model: string;
-} {
-  const model =
-    (override?.model ?? import.meta.env.VITE_GROQ_MODEL ?? '').trim() ||
-    API_ENDPOINTS.groq.defaultModel;
-  return { model };
-}
 
 export function readSupabaseEnv(override?: { url?: string; anonKey?: string }): {
   url: string;

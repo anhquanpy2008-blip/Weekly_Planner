@@ -80,8 +80,8 @@ Dòng này hoàn toàn không có cấu trúc lịch trình gì cả`;
   });
 });
 
-describe('V2 Groq AI Parser & Error Handling (Mocked)', () => {
-  it('validates and normalizes structured JSON response from Groq', async () => {
+describe('V2 Groq AI Parser & Error Handling (Mocked /api/ai/*)', () => {
+  it('calls POST /api/ai/smart-parse and normalizes structured JSON response', async () => {
     const mockAiJson = {
       events: [
         {
@@ -108,63 +108,98 @@ describe('V2 Groq AI Parser & Error Handling (Mocked)', () => {
       unresolved: [],
     };
 
-    const fakeFetch = async () =>
-      new Response(
+    let calledUrl = '';
+    let sentBody = '';
+    const fakeFetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+      calledUrl = String(input);
+      sentBody = String(init?.body ?? '');
+      return new Response(
         JSON.stringify({
-          choices: [{ message: { content: JSON.stringify(mockAiJson) } }],
+          content: JSON.stringify(mockAiJson),
+          model: 'qwen/qwen3.8-27b',
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },
       );
+    };
 
     const res = await parseWithGroqAi('Lịch tuần làm việc', CTX, {
       fetchImpl: fakeFetch,
-      apiKeyOverride: 'mock_test_key',
-      modelOverride: 'qwen/qwen3.8-27b',
     });
 
+    expect(calledUrl).toBe('/api/ai/smart-parse');
+    expect(JSON.parse(sentBody)).toEqual({
+      input: 'Lịch tuần làm việc',
+      ctx: {
+        todayDate: CTX.todayDate,
+        selectedWeekStart: CTX.selectedWeekStart,
+      },
+    });
     expect(res.source).toBe('ai');
     expect(res.events).toHaveLength(5);
     expect(res.tasks).toHaveLength(1);
     expect(res.tasks[0].estimateMinutes).toBe(120);
   });
 
-  it('handles missing key, HTTP 401, HTTP 429, and invalid JSON gracefully', async () => {
+  it('handles missing key, invalid key, HTTP 429, and invalid JSON gracefully', async () => {
     await expect(
-      parseWithGroqAi('test', CTX, { apiKeyOverride: '' }),
+      parseWithGroqAi('test', CTX, {
+        fetchImpl: async () =>
+          new Response(JSON.stringify({ errorCode: 'MISSING_KEY', message: 'Missing key' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+      }),
     ).rejects.toMatchObject({ code: 'MISSING_KEY' });
 
     await expect(
       parseWithGroqAi('test', CTX, {
-        apiKeyOverride: 'mock_bad_key',
-        fetchImpl: async () => new Response('Unauthorized', { status: 401 }),
+        fetchImpl: async () =>
+          new Response(JSON.stringify({ errorCode: 'INVALID_KEY', message: 'Bad key' }), {
+            status: 502,
+            headers: { 'Content-Type': 'application/json' },
+          }),
       }),
     ).rejects.toMatchObject({ code: 'INVALID_KEY' });
 
     await expect(
       parseWithGroqAi('test', CTX, {
-        apiKeyOverride: 'mock_rate_key',
-        fetchImpl: async () => new Response('Rate limit', { status: 429 }),
+        fetchImpl: async () =>
+          new Response(JSON.stringify({ errorCode: 'RATE_LIMIT', message: 'Rate limit' }), {
+            status: 429,
+            headers: { 'Content-Type': 'application/json' },
+          }),
       }),
     ).rejects.toMatchObject({ code: 'RATE_LIMIT' });
 
     await expect(
       parseWithGroqAi('test', CTX, {
-        apiKeyOverride: 'mock_ok_key',
         fetchImpl: async () =>
-          new Response(JSON.stringify({ choices: [{ message: { content: '{bad json' } }] }), {
+          new Response(JSON.stringify({ content: '{bad json', model: 'qwen/qwen3.8-27b' }), {
             status: 200,
+            headers: { 'Content-Type': 'application/json' },
           }),
       }),
     ).rejects.toBeInstanceOf(GroqApiError);
   });
 
-  it('tests Groq connection via /models endpoint', async () => {
+  it('tests Groq connection via /api/ai/status?check=1 endpoint', async () => {
+    let calledUrl = '';
     const okRes = await testGroqConnection({
-      apiKeyOverride: 'mock_test_key',
-      modelOverride: 'qwen/qwen3.8-27b',
-      fetchImpl: async () =>
-        new Response(JSON.stringify({ data: [{ id: 'qwen/qwen3.8-27b' }] }), { status: 200 }),
+      fetchImpl: async (input) => {
+        calledUrl = String(input);
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            configured: true,
+            model: 'qwen/qwen3.8-27b',
+            modelAvailable: true,
+            availableModelsCount: 12,
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      },
     });
+    expect(calledUrl).toBe('/api/ai/status?check=1');
     expect(okRes.ok).toBe(true);
     expect(okRes.modelAvailable).toBe(true);
   });

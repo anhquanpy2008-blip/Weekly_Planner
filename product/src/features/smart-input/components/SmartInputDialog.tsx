@@ -212,7 +212,7 @@ export const SmartInputDialog: React.FC = () => {
     // AI Parser path
     if (!groqConfig.configured) {
       setParseError(
-        'AI chưa được cấu hình (thiếu GROQ_API_KEY trên máy chủ). Bạn có thể chuyển sang bộ phân tích Offline ngay bên dưới.',
+        'AI chưa được cấu hình trên máy chủ. Bạn có thể chuyển sang bộ phân tích Offline ngay bên dưới.',
       );
       return;
     }
