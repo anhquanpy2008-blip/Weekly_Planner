@@ -83,7 +83,7 @@ textarea {
 }
 
 @layer components {
-/* Typography helpers */
+
 .wf-mono {
   font-family: var(--wf-font-mono);
   font-variant-numeric: tabular-nums;
@@ -93,7 +93,7 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Surfaces */
+
 .wf-card {
   background-color: var(--wf-surface);
   border: 1px solid var(--wf-border);
@@ -126,7 +126,7 @@ textarea {
   border-radius: 8px;
 }
 
-/* Buttons */
+
 .wf-btn-primary {
   background-color: var(--wf-primary);
   color: var(--wf-on-primary);
@@ -199,7 +199,7 @@ textarea {
   transform: scale(0.98);
 }
 
-/* Inputs */
+
 .wf-input {
   background-color: var(--wf-surface);
   color: var(--wf-text);
@@ -233,7 +233,7 @@ select.wf-input {
   color: var(--wf-muted);
 }
 
-/* Segmented control / quiet tabs */
+
 .wf-segmented {
   display: inline-flex;
   align-items: center;
@@ -269,7 +269,7 @@ select.wf-input {
   box-shadow: var(--wf-shadow-sm);
 }
 
-/* Keycap / subtle tag */
+
 .wf-kbd {
   display: inline-flex;
   align-items: center;
@@ -284,7 +284,7 @@ select.wf-input {
 }
 }
 
-/* Subtle page entrance */
+
 @keyframes wf-fade-rise {
   from {
     opacity: 0;
@@ -300,7 +300,7 @@ select.wf-input {
   animation: wf-fade-rise 280ms var(--wf-ease) both;
 }
 
-/* Frosted surfaces when a custom background image/video is active */
+
 [data-has-bg='true'] .wf-card,
 [data-has-bg='true'] .wf-card-interactive {
   background-color: color-mix(in srgb, var(--wf-surface) var(--wf-surface-alpha), transparent);
@@ -314,7 +314,7 @@ select.wf-input {
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Built-in ambient animated theme presets (ultra-slow seamless loops, GPU-composited) */
+
 @keyframes wf-aurora-drift-1 {
   0%, 100% {
     transform: translate3d(-6%, -4%, 0) rotate(-6deg) scale(1);
@@ -423,7 +423,7 @@ select.wf-input {
   animation: wf-zen-breathe 20s ease-in-out infinite;
 }
 
-/* Subtle scrollbar */
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

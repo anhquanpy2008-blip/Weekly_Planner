@@ -62,15 +62,10 @@ function parseSingleWeekdayToken(token: string): number | null {
   return null;
 }
 
-/**
- * Parse weekday expression such as:
- * "T2-T6", "Thứ 2 đến thứ 6", "T2, T4, T6", "Thứ 2, 4, 6", "Thứ 3 và thứ 5", "Mon-Fri", "CN"
- */
 export function parseWeekdayList(expr: string): number[] {
   const cleaned = expr.trim().replace(/:$/, '').trim();
   if (!cleaned) return [];
 
-  // Range: "T2-T6", "Thứ 2 đến thứ 6", "Mon-Fri", "T2 đến CN"
   const rangeMatch =
     /^(t[2-7]|thứ\s*[2-7]|thu\s*[2-7]|thứ\s*(?:hai|ba|tư|tu|năm|nam|sáu|sau|bảy|bay)|cn|chủ\s*nhật|mon|monday|tue|tuesday|wed|wednesday|thu|thursday|fri|friday|sat|saturday|sun|sunday)\s*(?:-|–|—|đến|to)\s*(t[2-7]|thứ\s*[2-7]|thu\s*[2-7]|thứ\s*(?:hai|ba|tư|tu|năm|nam|sáu|sau|bảy|bay)|cn|chủ\s*nhật|mon|monday|tue|tuesday|wed|wednesday|thu|thursday|fri|friday|sat|saturday|sun|sunday)$/i.exec(
       cleaned,
@@ -85,7 +80,6 @@ export function parseWeekdayList(expr: string): number[] {
     }
   }
 
-  // List: "T2, T4, T6" or "Thứ 2, 4, 6" or "Thứ 3 và thứ 5"
   const parts = cleaned
     .replace(/^thứ\s+/i, 'T')
     .split(/\s*(?:,|và|and|&)\s*/i)
@@ -121,7 +115,6 @@ interface ParsedTimeRange {
 
 function extractTimeRanges(line: string): ParsedTimeRange[] {
   const ranges: ParsedTimeRange[] = [];
-  // Matches: "08:00-12:00", "8h–12h", "13h-17h30", "từ 8h đến 17h", "from 9:00 to 11:30"
   const regex =
     /(?:từ\s+|from\s+)?(\d{1,2}(?::\d{2}|[hH]\d{0,2}))\s*(?:-|–|—|đến|to)\s*(\d{1,2}(?::\d{2}|[hH]\d{0,2}))/gi;
   let match: RegExpExecArray | null;
@@ -149,7 +142,6 @@ function resolveRelativeDateToken(token: string, ctx: ParseContext): string | nu
 }
 
 function parseTaskLine(line: string, ctx: ParseContext): ImportTaskDraft | null {
-  // Structured syntax: TASK Title | T6 | high
   const structured = /^TASK\s+(.+)$/i.exec(line.trim());
   if (structured) {
     const parts = structured[1].split('|').map((p) => p.trim());
@@ -170,7 +162,6 @@ function parseTaskLine(line: string, ctx: ParseContext): ImportTaskDraft | null 
     };
   }
 
-  // Natural Vietnamese/English task heuristics (only if no time range)
   const lower = line.toLowerCase();
   const isNaturalTask =
     /^(nộp|hoàn thành|chuẩn bị|đọc|làm bài|ôn tập|viết|gửi|submit|finish|complete|prepare|read)\b/i.test(
@@ -217,10 +208,6 @@ function parseTaskLine(line: string, ctx: ParseContext): ImportTaskDraft | null 
   };
 }
 
-/**
- * Deterministic Offline Quick Input Parser (Vietnamese & English).
- * Works 100% without API key or internet connection.
- */
 export function parseLocalSmartInput(input: string, ctx: ParseContext): SmartParseResult {
   const rawLines = input
     .split(/\r?\n/)
@@ -237,7 +224,6 @@ export function parseLocalSmartInput(input: string, ctx: ParseContext): SmartPar
   let activeDateOverride: string | null = null;
 
   for (const line of rawLines) {
-    // 1. Check if line is a standalone weekday/date section header (e.g. "Thứ 2 đến thứ 6:" or "Chủ nhật:")
     if (line.endsWith(':')) {
       const headerBody = line.slice(0, -1).trim();
       const relDate = resolveRelativeDateToken(headerBody, ctx);
@@ -254,7 +240,6 @@ export function parseLocalSmartInput(input: string, ctx: ParseContext): SmartPar
       }
     }
 
-    // 2. Check structured TASK syntax first
     if (/^TASK\s+/i.test(line)) {
       const parsedTask = parseTaskLine(line, ctx);
       if (parsedTask) {
@@ -263,10 +248,8 @@ export function parseLocalSmartInput(input: string, ctx: ParseContext): SmartPar
       }
     }
 
-    // 3. Check for time ranges on this line
     const timeRanges = extractTimeRanges(line);
     if (timeRanges.length > 0) {
-      // Extract optional weekday prefix before first time range
       let lineWeekdays = [...activeWeekdays];
       let lineDateOverride = activeDateOverride;
 
@@ -305,7 +288,6 @@ export function parseLocalSmartInput(input: string, ctx: ParseContext): SmartPar
         untilDate = untilMatch[1];
       }
 
-      // Check lunch break splitting: e.g. "làm việc từ 8h đến 17h, nghỉ trưa từ 12h đến 13h"
       const hasLunchBreak = /(nghỉ trưa|lunch break)/i.test(line) && timeRanges.length >= 2;
 
       const cleanedTitle = rest
@@ -383,14 +365,12 @@ export function parseLocalSmartInput(input: string, ctx: ParseContext): SmartPar
       continue;
     }
 
-    // 4. Natural task without time range
     const naturalTask = parseTaskLine(line, ctx);
     if (naturalTask) {
       tasks.push(naturalTask);
       continue;
     }
 
-    // 5. All-day activity under an active weekday header (e.g. "Chủ nhật:\nNghỉ ngơi và chuẩn bị...")
     if (activeWeekdays.length > 0 && !/(nghỉ làm buổi|trừ thứ|except)/i.test(line)) {
       const title = line.replace(/\.$/, '').trim();
       const targetDates = activeDateOverride
@@ -414,7 +394,6 @@ export function parseLocalSmartInput(input: string, ctx: ParseContext): SmartPar
       continue;
     }
 
-    // 6. Unrecognized line -> NEVER silently discard
     unresolvedLines.push(line);
   }
 
@@ -434,13 +413,9 @@ export function parseLocalSmartInput(input: string, ctx: ParseContext): SmartPar
   };
 }
 
-/**
- * Determine whether Auto mode should escalate to Groq AI when AI is configured.
- */
 export function shouldEscalateToAi(rawInput: string, localResult: SmartParseResult): boolean {
   if (localResult.unresolvedLines.length > 0) return true;
   if (localResult.events.length === 0 && localResult.tasks.length === 0) return true;
-  // Complex natural phrasing: exceptions, "cuối tháng", multi-sentence recurrence instructions
   if (/(nghỉ làm buổi|trừ thứ|ngoại lệ|cuối tháng|except|skip|until end of)/i.test(rawInput)) {
     return true;
   }

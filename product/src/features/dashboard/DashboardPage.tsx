@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   AlignLeft,
@@ -30,7 +30,7 @@ import {
   parseIsoToVnLocal,
 } from '@/domain/dateUtils';
 import { formatLunarShort } from '@/services/lunarProvider';
-import { getGroqConfigStatus } from '@/api/groqApi';
+import { fetchGroqServerStatus, getGroqConfigStatus, type GroqConfigStatus } from '@/api/groqApi';
 import { getFreeIntervalsForDay, totalIntervalMinutes } from '@/domain/intervals';
 import { materializeEventsForRange } from '@/domain/recurrence';
 import {
@@ -48,7 +48,17 @@ import { PriorityBadge } from '@/components/ui/PriorityBadge';
 export function DashboardPage() {
   const navigate = useNavigate();
   const [quickSmartText, setQuickSmartText] = useState('');
-  const groqConfig = useMemo(() => getGroqConfigStatus(), []);
+  const [groqConfig, setGroqConfig] = useState<GroqConfigStatus>(() => getGroqConfigStatus());
+
+  useEffect(() => {
+    let active = true;
+    void fetchGroqServerStatus().then((status) => {
+      if (active) setGroqConfig(status);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const openSmartInput = useAppStore((s) => s.openSmartInput);
   const selectedWeek = useAppStore((s) => s.selectedWeek);
   const categories = useAppStore((s) => s.categories);
@@ -227,7 +237,6 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6 wf-enter">
-      {/* Page Header */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-[28px] font-medium leading-[1.15] tracking-[-0.02em]">
@@ -258,7 +267,6 @@ export function DashboardPage() {
         </div>
       </header>
 
-      {/* 4 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <button
           type="button"
@@ -337,9 +345,7 @@ export function DashboardPage() {
         </button>
       </div>
 
-      {/* Main 12-Col Grid: Week Preview (8) + Today Agenda (4) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        {/* Compact Week Preview — Primary Visual Moment */}
         <section className="wf-card p-5 xl:col-span-8 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -438,7 +444,6 @@ export function DashboardPage() {
           </div>
         </section>
 
-        {/* Today Agenda */}
         <section className="wf-card p-5 xl:col-span-4 flex flex-col justify-between gap-4">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -524,7 +529,6 @@ export function DashboardPage() {
         </section>
       </div>
 
-      {/* Smart Input & Upcoming Holiday Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <section className="wf-card p-5 lg:col-span-8 flex flex-col justify-between gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -602,9 +606,7 @@ export function DashboardPage() {
         </section>
       </div>
 
-      {/* Bottom 2-Col Grid: Priority Tasks + Goals & Free Slots */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Priority Tasks */}
         <section className="wf-card p-5 lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-[15px] font-medium">Công việc cần ưu tiên</h2>
@@ -703,7 +705,6 @@ export function DashboardPage() {
           )}
         </section>
 
-        {/* Goals & Free Intervals + Pinned Note */}
         <section className="wf-card p-5 lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-[15px] font-medium">Mục tiêu &amp; thời gian trống</h2>
@@ -750,7 +751,6 @@ export function DashboardPage() {
             </div>
           )}
 
-          {/* Free Intervals Today */}
           <div className="pt-3 border-t space-y-1" style={{ borderColor: 'var(--wf-border)' }}>
             <div
               className="flex items-center gap-2 text-xs font-medium wf-mono"
@@ -772,7 +772,6 @@ export function DashboardPage() {
             </p>
           </div>
 
-          {/* Pinned Note Preview */}
           {pinnedNote && (
             <div
               onClick={() => navigate('/notes')}
@@ -797,7 +796,6 @@ export function DashboardPage() {
           )}
         </section>
       </div>
-      {/* Active Projects Progress */}
       {activeProjectsSummary.length > 0 && (
         <section className="wf-card p-5 space-y-4">
           <div className="flex items-center justify-between">

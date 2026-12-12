@@ -9,15 +9,15 @@ import type {
   Project,
   Task,
   TimeLog,
-} from '@/domain/types';
+} from '../domain/types.js';
 import {
   addDaysToDateOnly,
   addMinutesToIso,
   getMondayOfWeek,
   getVietnamNow,
   toVietnamIso,
-} from '@/domain/dateUtils';
-import { PRESET_THEMES } from '@/styles/tokens';
+} from '../domain/dateUtils.js';
+import { PRESET_THEMES } from '../styles/tokens.js';
 
 export const DEFAULT_CATEGORIES: Category[] = [
   { id: 'work', name: 'Công việc', kind: 'work', color: '#CFE5D6' },
@@ -80,9 +80,6 @@ export function createEmptyAppData(seeded = true): PersistedAppData {
   };
 }
 
-/**
- * Materializes the demo-seed.json dataset relative to Monday of the current Vietnam week.
- */
 export function createDemoSeedData(now: Date = new Date()): PersistedAppData {
   const vnNow = getVietnamNow(now);
   const monday = getMondayOfWeek(vnNow.dateStr);

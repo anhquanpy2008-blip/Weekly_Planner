@@ -159,7 +159,6 @@ export function ThemeStudioSection() {
   const draftHasBg = hasActiveBackground(draft.background);
   const draftIsAnimated = isAnimatedBackground(draft.background);
 
-  // Reflect unsaved edits directly on the live page; revert cleanly when leaving Theme Studio
   useEffect(() => {
     setPreviewTheme(hasUnsavedEdits ? draft : null);
   }, [draft, hasUnsavedEdits, setPreviewTheme]);
@@ -493,7 +492,6 @@ export function ThemeStudioSection() {
 
   return (
     <div className="space-y-5">
-      {/* Top Card: Mode Switcher + Theme Collection Grid */}
       <section className="wf-card p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -633,9 +631,7 @@ export function ThemeStudioSection() {
         </div>
       </section>
 
-      {/* Bottom Balanced 2-Column Editor */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left: Background Media & Motion Controls */}
         <section className="wf-card p-5 lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -692,7 +688,6 @@ export function ThemeStudioSection() {
             </div>
           )}
 
-          {/* Quick Sample Backdrops */}
           <div className="space-y-2">
             <div className="text-xs font-medium" style={{ color: 'var(--wf-muted)' }}>
               Mẫu nền có sẵn
@@ -725,7 +720,6 @@ export function ThemeStudioSection() {
             </div>
           </div>
 
-          {/* Drag & Drop / Click File Uploader */}
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -808,7 +802,6 @@ export function ThemeStudioSection() {
             </div>
           )}
 
-          {/* Active Background Controls */}
           {draftHasBg && draft.background && (
             <div
               className="p-3.5 rounded-xl border space-y-3"
@@ -980,7 +973,6 @@ export function ThemeStudioSection() {
           )}
         </section>
 
-        {/* Right: Color Tokens, Contrast & Save Actions */}
         <section className="wf-card p-5 lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -1036,7 +1028,6 @@ export function ThemeStudioSection() {
             </div>
           </div>
 
-          {/* 2-column balanced color picker grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {(
               [
@@ -1080,7 +1071,6 @@ export function ThemeStudioSection() {
             ))}
           </div>
 
-          {/* Show readable warning only when colors are hard to read */}
           {!contrast.passes && (
             <div
               className="p-3 rounded-lg border text-xs space-y-1"
@@ -1102,7 +1092,6 @@ export function ThemeStudioSection() {
             </div>
           )}
 
-          {/* Primary Actions */}
           <div className="grid grid-cols-2 gap-2.5 pt-1">
             <button
               type="button"
@@ -1122,7 +1111,6 @@ export function ThemeStudioSection() {
             </button>
           </div>
 
-          {/* Secondary Tools */}
           <div
             className="flex flex-wrap items-center gap-2 pt-3 border-t"
             style={{ borderColor: 'var(--wf-border)' }}

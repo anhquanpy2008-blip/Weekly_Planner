@@ -1,7 +1,3 @@
-/**
- * Vietnam timezone (Asia/Ho_Chi_Minh, UTC+7, no DST) date utilities.
- * Avoids `new Date('YYYY-MM-DD')` for local date-only arithmetic.
- */
 
 export const VN_OFFSET_MINUTES = 7 * 60;
 export const VN_OFFSET_MS = VN_OFFSET_MINUTES * 60 * 1000;
@@ -40,16 +36,10 @@ export function dateOnlyToUtcMs(dateStr: string): number {
   return Date.UTC(year, month - 1, day);
 }
 
-/**
- * Local midnight in Vietnam (UTC+7) as epoch milliseconds.
- */
 export function vnDateStartMs(dateStr: string): number {
   return dateOnlyToUtcMs(dateStr) - VN_OFFSET_MS;
 }
 
-/**
- * Exclusive end of local day in Vietnam (next day 00:00+07:00).
- */
 export function vnDateEndMs(dateStr: string): number {
   return vnDateStartMs(dateStr) + MS_PER_DAY;
 }
@@ -64,12 +54,9 @@ export function diffDaysDateOnly(fromDate: string, toDate: string): number {
   return Math.round((dateOnlyToUtcMs(toDate) - dateOnlyToUtcMs(fromDate)) / MS_PER_DAY);
 }
 
-/**
- * ISO weekday: Monday = 1 ... Sunday = 7
- */
 export function getIsoWeekday(dateStr: string): number {
   const d = new Date(dateOnlyToUtcMs(dateStr));
-  const day = d.getUTCDay(); // 0=Sun..6=Sat
+  const day = d.getUTCDay();
   return day === 0 ? 7 : day;
 }
 

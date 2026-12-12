@@ -105,7 +105,6 @@ export function ProjectManagerModal({
       maxWidthClass="max-w-2xl"
     >
       <div className="space-y-5">
-        {/* Create / Edit Project Form */}
         <form
           onSubmit={handleSubmit}
           className="p-4 rounded-xl border space-y-3"
@@ -215,7 +214,6 @@ export function ProjectManagerModal({
           </div>
         </form>
 
-        {/* Project List */}
         <div className="space-y-2">
           <div className="text-xs font-medium" style={{ color: 'var(--wf-muted)' }}>
             Danh sách dự án ({projects.length})

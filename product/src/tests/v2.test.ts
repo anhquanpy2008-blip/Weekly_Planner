@@ -16,8 +16,8 @@ import { useAppStore } from '@/store/appStore';
 import type { ParseContext } from '@/features/smart-input/types';
 
 const CTX: ParseContext = {
-  selectedWeekStart: '2026-12-07', // Monday
-  todayDate: '2026-12-08', // Tuesday
+  selectedWeekStart: '2026-12-07',
+  todayDate: '2026-12-08',
   timeZone: 'Asia/Ho_Chi_Minh',
 };
 
@@ -38,7 +38,6 @@ Nghỉ ngơi và chuẩn bị cho tuần tiếp theo.`;
 
     const res = parseLocalSmartInput(input, CTX);
     expect(res.source).toBe('local');
-    // 5 morning + 5 afternoon + 3 gym + 1 English + 1 Sunday allDay = 15 events
     expect(res.events).toHaveLength(15);
     expect(res.events.some((e) => e.title.includes('tập gym') && e.categoryKind === 'health')).toBe(true);
     expect(res.events.some((e) => e.date === '2026-12-13' && e.allDay === true)).toBe(true);
@@ -48,7 +47,7 @@ Nghỉ ngơi và chuẩn bị cho tuần tiếp theo.`;
   it('splits lunch breaks into morning and afternoon blocks', () => {
     const input = 'Thứ 2 đến thứ 6 làm việc từ 8h đến 17h, nghỉ trưa từ 12h đến 13h.';
     const res = parseLocalSmartInput(input, CTX);
-    expect(res.events).toHaveLength(10); // 5 days * 2 blocks
+    expect(res.events).toHaveLength(10);
     const monBlocks = res.events.filter((e) => e.date === '2026-12-07');
     expect(monBlocks).toHaveLength(2);
     expect(monBlocks[0].startTime).toBe('08:00');
@@ -64,9 +63,9 @@ Dòng này hoàn toàn không có cấu trúc lịch trình gì cả`;
 
     const res = parseLocalSmartInput(input, CTX);
     expect(res.tasks).toHaveLength(2);
-    expect(res.tasks[0].dueDate).toBe('2026-12-11'); // Friday of 2026-12-07 week
+    expect(res.tasks[0].dueDate).toBe('2026-12-11');
     expect(res.tasks[0].priority).toBe('high');
-    expect(res.tasks[1].dueDate).toBe('2026-12-09'); // tomorrow from 2026-12-08
+    expect(res.tasks[1].dueDate).toBe('2026-12-09');
     expect(res.tasks[1].priority).toBe('low');
     expect(res.unresolvedLines).toHaveLength(1);
   });
@@ -80,8 +79,8 @@ Dòng này hoàn toàn không có cấu trúc lịch trình gì cả`;
   });
 });
 
-describe('V2 Groq AI Parser & Error Handling (Mocked)', () => {
-  it('validates and normalizes structured JSON response from Groq', async () => {
+describe('V2 Groq AI Parser & Error Handling (Mocked /api/ai/*)', () => {
+  it('calls POST /api/ai/smart-parse and normalizes structured JSON response', async () => {
     const mockAiJson = {
       events: [
         {
@@ -108,63 +107,98 @@ describe('V2 Groq AI Parser & Error Handling (Mocked)', () => {
       unresolved: [],
     };
 
-    const fakeFetch = async () =>
-      new Response(
+    let calledUrl = '';
+    let sentBody = '';
+    const fakeFetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+      calledUrl = String(input);
+      sentBody = String(init?.body ?? '');
+      return new Response(
         JSON.stringify({
-          choices: [{ message: { content: JSON.stringify(mockAiJson) } }],
+          content: JSON.stringify(mockAiJson),
+          model: 'openai/gpt-oss-120b',
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },
       );
+    };
 
     const res = await parseWithGroqAi('Lịch tuần làm việc', CTX, {
       fetchImpl: fakeFetch,
-      apiKeyOverride: 'mock_test_key',
-      modelOverride: 'qwen/qwen3.8-27b',
     });
 
+    expect(calledUrl).toBe('/api/ai/smart-parse');
+    expect(JSON.parse(sentBody)).toEqual({
+      input: 'Lịch tuần làm việc',
+      ctx: {
+        todayDate: CTX.todayDate,
+        selectedWeekStart: CTX.selectedWeekStart,
+      },
+    });
     expect(res.source).toBe('ai');
     expect(res.events).toHaveLength(5);
     expect(res.tasks).toHaveLength(1);
     expect(res.tasks[0].estimateMinutes).toBe(120);
   });
 
-  it('handles missing key, HTTP 401, HTTP 429, and invalid JSON gracefully', async () => {
+  it('handles missing key, invalid key, HTTP 429, and invalid JSON gracefully', async () => {
     await expect(
-      parseWithGroqAi('test', CTX, { apiKeyOverride: '' }),
+      parseWithGroqAi('test', CTX, {
+        fetchImpl: async () =>
+          new Response(JSON.stringify({ errorCode: 'MISSING_KEY', message: 'Missing key' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+      }),
     ).rejects.toMatchObject({ code: 'MISSING_KEY' });
 
     await expect(
       parseWithGroqAi('test', CTX, {
-        apiKeyOverride: 'mock_bad_key',
-        fetchImpl: async () => new Response('Unauthorized', { status: 401 }),
+        fetchImpl: async () =>
+          new Response(JSON.stringify({ errorCode: 'INVALID_KEY', message: 'Bad key' }), {
+            status: 502,
+            headers: { 'Content-Type': 'application/json' },
+          }),
       }),
     ).rejects.toMatchObject({ code: 'INVALID_KEY' });
 
     await expect(
       parseWithGroqAi('test', CTX, {
-        apiKeyOverride: 'mock_rate_key',
-        fetchImpl: async () => new Response('Rate limit', { status: 429 }),
+        fetchImpl: async () =>
+          new Response(JSON.stringify({ errorCode: 'RATE_LIMIT', message: 'Rate limit' }), {
+            status: 429,
+            headers: { 'Content-Type': 'application/json' },
+          }),
       }),
     ).rejects.toMatchObject({ code: 'RATE_LIMIT' });
 
     await expect(
       parseWithGroqAi('test', CTX, {
-        apiKeyOverride: 'mock_ok_key',
         fetchImpl: async () =>
-          new Response(JSON.stringify({ choices: [{ message: { content: '{bad json' } }] }), {
+          new Response(JSON.stringify({ content: '{bad json', model: 'openai/gpt-oss-120b' }), {
             status: 200,
+            headers: { 'Content-Type': 'application/json' },
           }),
       }),
     ).rejects.toBeInstanceOf(GroqApiError);
   });
 
-  it('tests Groq connection via /models endpoint', async () => {
+  it('tests Groq connection via /api/ai/status?check=1 endpoint', async () => {
+    let calledUrl = '';
     const okRes = await testGroqConnection({
-      apiKeyOverride: 'mock_test_key',
-      modelOverride: 'qwen/qwen3.8-27b',
-      fetchImpl: async () =>
-        new Response(JSON.stringify({ data: [{ id: 'qwen/qwen3.8-27b' }] }), { status: 200 }),
+      fetchImpl: async (input) => {
+        calledUrl = String(input);
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            configured: true,
+            model: 'openai/gpt-oss-120b',
+            modelAvailable: true,
+            availableModelsCount: 12,
+          }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      },
     });
+    expect(calledUrl).toBe('/api/ai/status?check=1');
     expect(okRes.ok).toBe(true);
     expect(okRes.modelAvailable).toBe(true);
   });
@@ -200,7 +234,6 @@ describe('V2 Conflict Detection, Batch Import & Undo', () => {
       templateExceptions: [],
     });
 
-    // T2 08-12 is exact duplicate -> defaults to 'skip'
     expect(annotated[0].conflicts[0]?.kind).toBe('duplicate');
     expect(annotated[0].conflictAction).toBe('skip');
     expect(annotated[1].conflicts).toHaveLength(0);
@@ -220,7 +253,6 @@ describe('V2 Conflict Detection, Batch Import & Undo', () => {
     expect(useAppStore.getState().events).toHaveLength(2);
     expect(useAppStore.getState().tasks).toHaveLength(1);
 
-    // Undo restores previous state cleanly
     useAppStore.getState().undo();
     expect(useAppStore.getState().events).toHaveLength(1);
     expect(useAppStore.getState().tasks).toHaveLength(0);

@@ -95,7 +95,6 @@ export function BackupSection() {
 
   return (
     <div className="space-y-5">
-      {/* Row 1: JSON Backup & Periodic Reminder */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="wf-card p-5 space-y-4">
           <h2 className="text-[15px] font-medium">Sao lưu &amp; Khôi phục JSON</h2>
@@ -145,7 +144,6 @@ export function BackupSection() {
           )}
         </div>
 
-        {/* Periodic Backup Reminder */}
         <div className="wf-card p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-[15px] font-medium flex items-center gap-2">
@@ -203,7 +201,6 @@ export function BackupSection() {
         </div>
       </div>
 
-      {/* Row 2: Reset & Clear Data */}
       <div className="wf-card p-5 space-y-4 max-w-2xl">
         <h2 className="text-[15px] font-medium flex items-center gap-2">
           <ShieldAlert className="w-4 h-4" strokeWidth={1.5} style={{ color: 'var(--wf-warning)' }} />
@@ -233,7 +230,6 @@ export function BackupSection() {
         </div>
       </div>
 
-      {/* Import Preview Confirmation Modal */}
       <Modal
         open={Boolean(pendingImport)}
         onClose={() => setPendingImport(null)}
@@ -305,7 +301,6 @@ export function BackupSection() {
         )}
       </Modal>
 
-      {/* Confirm Reset Demo Modal */}
       <Modal
         open={confirmDemoOpen}
         onClose={() => setConfirmDemoOpen(false)}
@@ -334,7 +329,6 @@ export function BackupSection() {
         </div>
       </Modal>
 
-      {/* Confirm Clear All Modal */}
       <Modal
         open={confirmClearOpen}
         onClose={() => setConfirmClearOpen(false)}

@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AlignLeft, Calendar, Database, Palette, Sliders } from 'lucide-react';
+import { AlignLeft, Calendar, Cloud, Database, Palette, Sliders } from 'lucide-react';
 import { ThemeStudioSection } from '@/features/themes/ThemeStudioSection';
 import { GeneralSettingsSection } from '@/features/settings/GeneralSettingsSection';
 import { HolidaysSection } from '@/features/settings/HolidaysSection';
 import { BackupSection } from '@/features/settings/BackupSection';
 import { AiSettingsSection } from '@/features/settings/AiSettingsSection';
+import { CloudSyncSection } from '@/features/settings/CloudSyncSection';
 
-type SettingsTab = 'theme' | 'ai' | 'general' | 'holidays' | 'backup';
-const VALID_TABS: SettingsTab[] = ['theme', 'ai', 'general', 'holidays', 'backup'];
+type SettingsTab = 'theme' | 'sync' | 'ai' | 'general' | 'holidays' | 'backup';
+const VALID_TABS: SettingsTab[] = ['theme', 'sync', 'ai', 'general', 'holidays', 'backup'];
 
 export function SettingsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -40,11 +41,11 @@ export function SettingsPage() {
         </p>
       </header>
 
-      {/* Tabs */}
       <div className="wf-segmented flex-wrap" role="tablist" aria-label="Danh mục cài đặt">
         {(
           [
             { id: 'theme', label: 'Giao diện', icon: Palette },
+            { id: 'sync', label: 'Đồng bộ đám mây', icon: Cloud },
             { id: 'ai', label: 'AI & Smart Input', icon: AlignLeft },
             { id: 'general', label: 'Lịch & Khung giờ', icon: Sliders },
             { id: 'holidays', label: 'Ngày lễ & Âm lịch', icon: Calendar },
@@ -70,6 +71,7 @@ export function SettingsPage() {
       </div>
 
       {tab === 'theme' && <ThemeStudioSection />}
+      {tab === 'sync' && <CloudSyncSection />}
       {tab === 'ai' && <AiSettingsSection />}
       {tab === 'general' && <GeneralSettingsSection />}
       {tab === 'holidays' && <HolidaysSection />}

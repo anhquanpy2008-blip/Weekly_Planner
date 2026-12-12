@@ -83,7 +83,6 @@ export function TemplatesModal({ open, onClose }: TemplatesModalProps) {
       maxWidthClass="max-w-2xl"
     >
       <div className="space-y-5">
-        {/* Existing templates */}
         <div className="space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--wf-muted)' }}>
             Mẫu hiện có ({templates.length})
@@ -158,7 +157,6 @@ export function TemplatesModal({ open, onClose }: TemplatesModalProps) {
           )}
         </div>
 
-        {/* Create new template */}
         <div className="pt-4 border-t space-y-3" style={{ borderColor: 'var(--wf-border)' }}>
           <h3 className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--wf-muted)' }}>
             Tạo mẫu ngày mới

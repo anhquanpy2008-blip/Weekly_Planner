@@ -46,7 +46,6 @@ export const AiSettingsSection: React.FC = () => {
 
   return (
     <div className="max-w-2xl">
-      {/* Status & Connection Test */}
       <div className="wf-card p-5 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-[15px] font-medium flex items-center gap-2">
@@ -59,7 +58,7 @@ export const AiSettingsSection: React.FC = () => {
               color: config.configured ? 'var(--wf-success)' : 'var(--wf-muted)',
             }}
           >
-            {config.configured ? 'Đã cấu hình (Máy chủ)' : 'Chế độ Offline'}
+            {config.configured ? 'Đã cấu hình' : 'Chế độ Offline'}
           </span>
         </div>
 
@@ -77,8 +76,8 @@ export const AiSettingsSection: React.FC = () => {
               style={{ color: 'var(--wf-muted)' }}
             />
             <span>
-              AI chưa được kích hoạt. Smart Input vẫn hoạt động bình thường với Offline Parser mà
-              không cần khóa API. Xem hướng dẫn cấu hình trong <code>README.md</code>.
+              AI chưa được kích hoạt trên máy chủ. Smart Input vẫn hoạt động bình thường với Offline
+              Parser mà không cần khóa API.
             </span>
           </div>
         )}
@@ -105,7 +104,7 @@ export const AiSettingsSection: React.FC = () => {
             <span style={{ color: 'var(--wf-muted)' }}>Bảo mật API Key</span>
             <span className="inline-flex items-center gap-1 text-xs" style={{ color: 'var(--wf-muted)' }}>
               <ShieldCheck size={14} style={{ color: 'var(--wf-primary)' }} />
-              Proxy máy chủ (/api/groq) · Không gửi key xuống trình duyệt
+              Khoá API được giữ ở server
             </span>
           </div>
         </div>

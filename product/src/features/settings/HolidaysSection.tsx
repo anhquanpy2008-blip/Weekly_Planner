@@ -28,7 +28,6 @@ export function HolidaysSection() {
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const [checkDate, setCheckDate] = useState(() => getVietnamNow().dateStr);
 
-  // Add manual leave state
   const [leaveDate, setLeaveDate] = useState(() => getVietnamNow().dateStr);
   const [leaveName, setLeaveName] = useState('');
   const [leaveType, setLeaveType] = useState<'personal_leave' | 'confirmed_leave'>('personal_leave');
@@ -61,7 +60,6 @@ export function HolidaysSection() {
 
   return (
     <div className="space-y-5">
-      {/* Layer Toggles & API Status */}
       <div className="wf-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -95,7 +93,6 @@ export function HolidaysSection() {
           </div>
         </div>
 
-        {/* Layer toggles */}
         <div className="flex flex-wrap gap-5 text-sm">
           <label className="inline-flex items-center gap-2 cursor-pointer">
             <input
@@ -123,7 +120,6 @@ export function HolidaysSection() {
           </label>
         </div>
 
-        {/* Schedule Group & Last Updated */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t" style={{ borderColor: 'var(--wf-border)' }}>
           <div>
             <label className="block text-xs font-medium mb-1" style={{ color: 'var(--wf-muted)' }}>
@@ -161,7 +157,6 @@ export function HolidaysSection() {
           )}
         </div>
 
-        {/* Status Banner */}
         {yearCache && (
           <div
             className="p-3 rounded-xl border text-xs flex items-start gap-2.5"
@@ -191,7 +186,6 @@ export function HolidaysSection() {
           </div>
         )}
 
-        {/* Year Holidays List */}
         {yearCache && yearCache.holidays.length > 0 && (
           <div className="divide-y max-h-60 overflow-y-auto" style={{ borderColor: 'var(--wf-border)' }}>
             {yearCache.holidays.map((h) => {
@@ -211,7 +205,6 @@ export function HolidaysSection() {
         )}
       </div>
 
-      {/* Lunar Date Converter */}
       <div className="wf-card p-5 space-y-3">
         <h3 className="text-sm font-bold">Tra cứu nhanh Dương lịch → Âm lịch (UTC+7)</h3>
         <div className="flex flex-wrap items-center gap-3">
@@ -233,7 +226,6 @@ export function HolidaysSection() {
         </div>
       </div>
 
-      {/* Personal / Confirmed Leave Manager */}
       <div className="wf-card p-5 space-y-4">
         <div>
           <h3 className="text-sm font-bold">Ngày nghỉ cá nhân &amp; lịch nghỉ đã xác nhận</h3>

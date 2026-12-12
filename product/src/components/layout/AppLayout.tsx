@@ -26,6 +26,7 @@ import { SmartInputDialog } from '@/features/smart-input/components/SmartInputDi
 import { FocusTimerBar } from '@/features/timer/FocusTimerBar';
 import { BackupReminderBanner } from '@/components/ui/BackupReminderBanner';
 import { ThemeBackdrop } from '@/components/theme/ThemeBackdrop';
+import { CloudSyncManager } from '@/features/sync/CloudSyncManager';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Tổng quan', icon: LayoutDashboard, end: true },
@@ -133,14 +134,12 @@ export function AppLayout() {
       className="min-h-screen flex flex-col md:flex-row relative"
       style={{ backgroundColor: 'var(--wf-bg)', color: 'var(--wf-text)' }}
     >
-      {/* Fullscreen Custom Theme Backdrop (static image / video / ambient preset) */}
       <ThemeBackdrop
         background={activeTheme.background}
         variant="fullscreen"
         paused={Boolean(settings.pauseThemeAnimation)}
       />
 
-      {/* Desktop Sidebar */}
       <aside
         className="wf-sidebar-surface hidden md:flex md:flex-col md:w-[244px] md:shrink-0 border-r sticky top-0 h-screen z-10"
         style={{
@@ -288,7 +287,6 @@ export function AppLayout() {
         </div>
       </aside>
 
-      {/* Mobile Top Header */}
       <header
         className="wf-sidebar-surface md:hidden sticky top-0 z-30 flex items-center justify-between px-4 h-14 border-b"
         style={{
@@ -375,7 +373,6 @@ export function AppLayout() {
         </div>
       </header>
 
-      {/* Main Content Area */}
       <main className="flex-1 min-w-0 pb-24 md:pb-10 relative z-10">
         <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
           <BackupReminderBanner />
@@ -383,7 +380,6 @@ export function AppLayout() {
         </div>
       </main>
 
-      {/* Mobile Bottom Navigation */}
       <nav
         className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t grid grid-cols-4 h-16"
         style={{
@@ -424,7 +420,6 @@ export function AppLayout() {
         </button>
       </nav>
 
-      {/* Mobile More Drawer */}
       {mobileMenuOpen && (
         <div
           className="md:hidden fixed inset-0 z-40 flex items-end"
@@ -475,6 +470,7 @@ export function AppLayout() {
       <QuickAddModal />
       <SmartInputDialog />
       <FocusTimerBar />
+      <CloudSyncManager />
       <ToastBar />
     </div>
   );

@@ -22,15 +22,10 @@ export function usePrefersReducedMotion(): boolean {
 
 interface ThemeBackdropProps {
   background?: ThemeBackground;
-  /** 'fullscreen' mounts behind the whole app; 'contained' fills a relative preview container */
   variant?: 'fullscreen' | 'contained';
-  /** Scrim tint color (defaults to active CSS --wf-bg) */
   scrimColor?: string;
-  /** User-controlled pause state (for accessibility: loops > 5s) */
   paused?: boolean;
-  /** Optional className for extra styling */
   className?: string;
-  /** When true (e.g. grid thumbnails), uses lazy loading and descriptive alt */
   isThumbnail?: boolean;
 }
 
@@ -40,12 +35,6 @@ function positionToObjectClass(pos?: ThemeBackground['position']): string {
   return 'object-center';
 }
 
-/**
- * Built-in lightweight animated vector/CSS presets:
- * - Zero external network dependencies, crisp at any DPR
- * - Ultra-slow seamless loops (18-24s, < 0.06Hz — never flashing)
- * - Cleanly freezes in place via `animation-play-state: paused` on Pause or prefers-reduced-motion
- */
 function PresetAnimatedBackdrop({
   presetKey,
   effectivePaused,
@@ -99,7 +88,6 @@ function PresetAnimatedBackdrop({
     );
   }
 
-  // Default preset: 'zen-ripples' (Warm calm light-drift & subtle concentric ripples)
   return (
     <div
       className="w-full h-full relative overflow-hidden"
@@ -194,7 +182,6 @@ export function ThemeBackdrop({
     };
   }, [background?.kind, background?.source]);
 
-  // Programmatically control <video> playback for Pause, prefers-reduced-motion, and hidden tabs
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
@@ -218,13 +205,11 @@ export function ThemeBackdrop({
   const blurPx = Math.max(0, Math.min(24, background.blurPx ?? 0));
   const overlayOpacity = Math.max(0.2, Math.min(0.95, background.overlayOpacity ?? 0.65));
 
-  // Scale slightly when blurred so transparent edges never bleed around the frame
   const mediaStyle: React.CSSProperties =
     blurPx > 0
       ? { filter: `blur(${blurPx}px)`, transform: 'scale(1.06)' }
       : {};
 
-  // For animated raster images (GIF / Animated WebP), swap to static poster when paused or reduced-motion
   const imageSrc =
     background.kind === 'image' && background.isAnimated && effectivePaused && background.posterUrl
       ? background.posterUrl
@@ -278,7 +263,6 @@ export function ThemeBackdrop({
         />
       )}
 
-      {/* Theme-synced readability scrim to prevent visual distraction & harmonize with Light/Dark mode */}
       <div
         className="absolute inset-0"
         style={{

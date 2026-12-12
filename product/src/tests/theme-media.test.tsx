@@ -126,24 +126,19 @@ describe('Custom Media Themes & Accessibility', () => {
       </MemoryRouter>,
     );
 
-    // Click "+ Tạo theme mới"
     fireEvent.click(screen.getByRole('button', { name: /Tạo theme mới/i }));
 
-    // Pick animated sample backdrop chip "Ánh đêm Nền động"
     fireEvent.click(screen.getByRole('button', { name: /Ánh đêm\s+Nền động/i }));
 
-    // Save the new custom theme
     fireEvent.click(screen.getByRole('button', { name: /^Lưu theme$/i }));
 
     const savedCustom = useAppStore.getState().themes.find((t) => !t.builtin);
     expect(savedCustom).toBeDefined();
     expect(savedCustom?.background?.source).toBe('aurora-night');
 
-    // Global fullscreen backdrop should now be mounted and running
     const fullscreenBackdrop = screen.getByTestId('theme-backdrop-fullscreen');
     expect(fullscreenBackdrop).toHaveAttribute('data-animation-paused', 'false');
 
-    // Click the accessible Pause button in the sidebar/header
     const pauseButtons = screen.getAllByRole('button', { name: /Tạm dừng hiệu ứng nền động/i });
     expect(pauseButtons.length).toBeGreaterThan(0);
     fireEvent.click(pauseButtons[0]);

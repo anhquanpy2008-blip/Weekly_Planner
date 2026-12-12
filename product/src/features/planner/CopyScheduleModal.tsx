@@ -51,7 +51,6 @@ export function CopyScheduleModal({ open, onClose, currentWeekStart }: CopySched
   const [policy, setPolicy] = useState<ConflictPolicy>('skip');
   const [keepTaskLink, setKeepTaskLink] = useState(false);
 
-  // Copy week state
   const [targetWeekStart, setTargetWeekStart] = useState(nextWeekStart);
 
   useEffect(() => {
@@ -155,7 +154,6 @@ export function CopyScheduleModal({ open, onClose, currentWeekStart }: CopySched
       maxWidthClass="max-w-lg"
     >
       <div className="space-y-4">
-        {/* Scope Switch */}
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
@@ -240,7 +238,6 @@ export function CopyScheduleModal({ open, onClose, currentWeekStart }: CopySched
                 })}
               </div>
 
-              {/* Add date from another week */}
               <div className="flex items-center gap-2 mt-2.5">
                 <input
                   type="date"
@@ -337,7 +334,6 @@ export function CopyScheduleModal({ open, onClose, currentWeekStart }: CopySched
           </div>
         )}
 
-        {/* Conflict Policy */}
         {copyMode === 'independent' && (
           <div className="space-y-2.5">
             <div>
@@ -363,7 +359,6 @@ export function CopyScheduleModal({ open, onClose, currentWeekStart }: CopySched
           </div>
         )}
 
-        {/* Preview Box */}
         <div className="wf-card-muted p-3.5 text-xs space-y-1.5">
           {copyMode === 'linked' && scope === 'day' ? (
             <>

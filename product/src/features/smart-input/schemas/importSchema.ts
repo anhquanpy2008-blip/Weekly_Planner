@@ -103,9 +103,6 @@ export function mapWeekdayToWeekDate(weekStartMonday: string, isoWeekday: number
   return addDaysToDateOnly(monday, isoWeekday - 1);
 }
 
-/**
- * Validate raw AI JSON object with Zod and normalize into WeekFlow SmartParseResult.
- */
 export function normalizeAiImportPayload(
   rawJson: unknown,
   ctx: ParseContext,
@@ -143,14 +140,12 @@ export function normalizeAiImportPayload(
         ? ev.recurrence.untilDate
         : undefined;
 
-    // Resolve target dates
     const targetDates: string[] = [];
     if (ev.date && dateRegex.test(ev.date) && isValidDateOnly(ev.date)) {
       targetDates.push(ev.date);
     } else if (ev.daysOfWeek && ev.daysOfWeek.length > 0) {
       const uniqueDays = Array.from(new Set(ev.daysOfWeek)).sort((a, b) => a - b);
       if (ev.recurrence) {
-        // Recurring weekly rule: create ONE recurring draft starting on first matching weekday
         const firstDate = mapWeekdayToWeekDate(ctx.selectedWeekStart, uniqueDays[0]);
         events.push({
           tempId: generateId('imp_ev'),

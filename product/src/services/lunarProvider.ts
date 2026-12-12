@@ -1,8 +1,3 @@
-/**
- * Vietnamese Lunar Calendar (Âm lịch Việt Nam, UTC+7)
- * Based on Ho Ngoc Duc's astronomical algorithm (public domain).
- * Handles leap months (tháng nhuận) accurately for Vietnam timeZone = +7.
- */
 
 import { formatDateOnly, parseDateOnly } from '@/domain/dateUtils';
 
@@ -220,9 +215,6 @@ export function formatLunarShort(dateStr: string): string {
   return lunar.label;
 }
 
-/**
- * Compact lunar label for calendar headers with explicit "AL" suffix (e.g. "28/10 AL", "01/06N AL").
- */
 export function formatLunarHeaderLabel(dateStr: string): string {
   const lunar = solarToLunar(dateStr);
   const dd = String(lunar.day).padStart(2, '0');
@@ -230,9 +222,6 @@ export function formatLunarHeaderLabel(dateStr: string): string {
   return `${dd}/${mm}${lunar.isLeap ? 'N' : ''} AL`;
 }
 
-/**
- * Full lunar date description for accessible tooltips.
- */
 export function formatLunarFullVi(dateStr: string): string {
   const lunar = solarToLunar(dateStr);
   const dd = String(lunar.day).padStart(2, '0');

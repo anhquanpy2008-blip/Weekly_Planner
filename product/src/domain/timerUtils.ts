@@ -70,7 +70,6 @@ export function getPhaseLabelVi(phase: FocusTimerPhase): string {
   }
 }
 
-// --- Active Ringtone Playback Controller (strictly capped at 10s) ---
 
 let activeStopFn: (() => void) | null = null;
 
@@ -134,10 +133,6 @@ export interface PlayRingtoneOptions {
   onEnded?: () => void;
 }
 
-/**
- * Plays either a custom uploaded audio file or a built-in Web Audio melody,
- * automatically stopping after `clampRingtoneDuration(durationSec)` seconds (max 10s).
- */
 export function playTimerRingtone(options: PlayRingtoneOptions): void {
   stopTimerRingtone();
   if (typeof window === 'undefined') {
@@ -147,7 +142,6 @@ export function playTimerRingtone(options: PlayRingtoneOptions): void {
 
   const maxSec = clampRingtoneDuration(options.durationSec);
 
-  // 1. Custom uploaded audio file
   if (options.preset === 'custom' && options.customDataUrl) {
     try {
       const audio = new Audio(options.customDataUrl);
@@ -175,7 +169,6 @@ export function playTimerRingtone(options: PlayRingtoneOptions): void {
     }
   }
 
-  // 2. Built-in Web Audio synth melody
   try {
     const AudioCtx =
       window.AudioContext ||
@@ -238,7 +231,6 @@ export function playTimerChime(): void {
   playTimerRingtone({ preset: 'chime', durationSec: 2 });
 }
 
-// --- Windows / Browser Desktop Notification Helpers ---
 
 export type DesktopNotificationStatus = 'unsupported' | 'default' | 'granted' | 'denied';
 

@@ -39,19 +39,12 @@ export interface FocusTimerState {
   longBreakMinutes: number;
   cyclesBeforeLongBreak: number;
   completedFocusCycles: number;
-  /** Accumulated elapsed seconds before the current running segment */
   accumulatedSeconds: number;
-  /** Epoch ms when the current running segment started */
   startedAtMs?: number;
-  /** Vietnam ISO timestamp when the current focus session began */
   sessionStartIso?: string;
-  /** Sound notification toggle */
   soundEnabled: boolean;
-  /** Selected ringtone preset or custom uploaded audio */
   ringtonePreset: RingtonePreset;
-  /** Ringtone playback duration in seconds (clamped 1..10s) */
   ringtoneDurationSec: number;
-  /** Windows / browser desktop notification toggle */
   desktopNotificationEnabled: boolean;
 }
 
@@ -261,31 +254,16 @@ export type ThemeBackgroundPosition = 'center' | 'top' | 'bottom';
 
 export interface ThemeBackground {
   kind: ThemeBackgroundKind;
-  /**
-   * Source identifier:
-   * - `preset`: built-in preset key ('aurora-night' | 'zen-ripples')
-   * - `image` / `video`: `idb:<mediaId>` for user-uploaded files or `/themes/...` / `data:...`
-   */
   source: string;
-  /** MIME type of the uploaded or sample media */
   mimeType?: string;
-  /** Original uploaded file name */
   fileName?: string;
-  /** File size in bytes */
   fileSize?: number;
-  /** True for videos, animated presets, GIFs, or animated WebP/AVIF */
   isAnimated?: boolean;
-  /** Lightweight static fallback frame (data URL or asset path) for prefers-reduced-motion & Pause */
   posterUrl?: string;
-  /** Descriptive alt text for thumbnails/previews (decorative fullscreen backdrop uses alt="") */
   alt?: string;
-  /** Theme-tinted overlay scrim opacity (0.25 - 0.92) to maintain text legibility & focus */
   overlayOpacity: number;
-  /** Background Gaussian blur in pixels (0 - 20) */
   blurPx: number;
-  /** Card / surface opacity when background is active (0.72 - 1) */
   surfaceOpacity: number;
-  /** Object position alignment */
   position?: ThemeBackgroundPosition;
 }
 
@@ -328,7 +306,6 @@ export interface AppSettings {
   lastBackupAt?: string;
   backupReminderSnoozedUntil?: string;
   lastCloudSyncAt?: string;
-  /** Global pause control for animated theme backgrounds (accessibility for >5s loops) */
   pauseThemeAnimation?: boolean;
 }
 

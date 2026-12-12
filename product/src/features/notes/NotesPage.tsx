@@ -3,9 +3,6 @@ import { Download, Eye, Edit3, Pin, Plus, Search, Trash2 } from 'lucide-react';
 import { useAppStore } from '@/store/appStore';
 import { formatDateVi, getMondayOfWeek, getVietnamNow, parseIsoToVnLocal } from '@/domain/dateUtils';
 
-/**
- * Pure React safe Markdown renderer (zero dangerouslySetInnerHTML, immune to XSS).
- */
 function renderInlineMarkdown(text: string): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g);
   return parts.map((part, idx) => {
@@ -144,7 +141,6 @@ export function NotesPage() {
 
   return (
     <div className="space-y-6 wf-enter">
-      {/* Header */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-[28px] font-medium leading-[1.15] tracking-[-0.02em]">
@@ -164,9 +160,7 @@ export function NotesPage() {
         </button>
       </header>
 
-      {/* Split Pane */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Note List */}
         <div className="wf-card p-4 lg:col-span-4 space-y-3">
           <div className="relative">
             <Search
@@ -235,7 +229,6 @@ export function NotesPage() {
           )}
         </div>
 
-        {/* Editor / Preview */}
         <div className="wf-card p-5 lg:col-span-8 min-h-[460px] flex flex-col">
           {!selectedNote ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center gap-3 py-12">
@@ -252,7 +245,6 @@ export function NotesPage() {
             </div>
           ) : (
             <div className="flex flex-col flex-1 gap-3.5">
-              {/* Editor Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style={{ borderColor: 'var(--wf-border)' }}>
                 <div className="flex items-center gap-2">
                   <button
@@ -304,7 +296,6 @@ export function NotesPage() {
                 </div>
               </div>
 
-              {/* Title */}
               <input
                 type="text"
                 className="text-xl font-medium bg-transparent outline-none"
@@ -313,7 +304,6 @@ export function NotesPage() {
                 onChange={(e) => handleAutoUpdate(selectedNote.id, { title: e.target.value })}
               />
 
-              {/* Tags & Task Link */}
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 {selectedNote.tags.map((tag) => (
                   <span
@@ -374,7 +364,6 @@ export function NotesPage() {
                 </select>
               </div>
 
-              {/* Body */}
               {previewMode ? (
                 <div
                   className="flex-1 p-4 rounded-xl border overflow-y-auto"

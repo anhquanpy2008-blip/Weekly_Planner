@@ -93,7 +93,6 @@ export function PlannerPage() {
     end: addDaysToDateOnly(selectedWeek, 6),
   }));
 
-  // Modals
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingEvent, setEditingEvent] = useState<MaterializedEvent | null>(null);
   const [editorDefaults, setEditorDefaults] = useState<{
@@ -112,7 +111,6 @@ export function PlannerPage() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Ensure holidays for visible year(s) are loaded
   useEffect(() => {
     const startYear = Number(visibleRange.start.slice(0, 4));
     const endYear = Number(visibleRange.end.slice(0, 4));
@@ -150,7 +148,6 @@ export function PlannerPage() {
     ],
   );
 
-  // Combine visible holiday/leave markers
   const visibleHolidays = useMemo<Holiday[]>(() => {
     const years = new Set([
       Number(visibleRange.start.slice(0, 4)),
@@ -358,7 +355,7 @@ export function PlannerPage() {
       );
     }
 
-    const gregorianShort = formatShortDateVi(ymd); // DD/MM
+    const gregorianShort = formatShortDateVi(ymd);
     const gregorianFull = `${getVietnameseWeekday(wd)}, ${formatDateVi(ymd)}`;
     const lunarLabel = settings.showLunarDates ? formatLunarHeaderLabel(ymd) : '';
     const tooltip = `${gregorianFull} (Dương lịch) · ${formatLunarFullVi(ymd)}`;
@@ -441,7 +438,6 @@ export function PlannerPage() {
 
   return (
     <div className="space-y-5 wf-enter">
-      {/* Header */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-[28px] font-medium leading-[1.15] tracking-[-0.02em]">
@@ -471,7 +467,6 @@ export function PlannerPage() {
         </div>
       </header>
 
-      {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5">
           <button
@@ -525,7 +520,6 @@ export function PlannerPage() {
             Sao chép
           </button>
 
-          {/* View Switcher */}
           <div className="wf-segmented" role="tablist" aria-label="Chế độ xem lịch">
             {(
               [
@@ -567,7 +561,6 @@ export function PlannerPage() {
         </div>
       </div>
 
-      {/* Category legend */}
       <div className="flex flex-wrap items-center gap-4 text-xs">
         {categories.map((c) => (
           <span key={c.id} className="inline-flex items-center gap-1.5">
@@ -583,7 +576,6 @@ export function PlannerPage() {
         ))}
       </div>
 
-      {/* FullCalendar Container */}
       <div className="wf-card p-2 sm:p-3 wf-calendar overflow-x-auto">
         <div className={isMobile && activeView === 'timeGridWeek' ? 'min-w-[680px]' : ''}>
           <FullCalendar
@@ -620,7 +612,6 @@ export function PlannerPage() {
         </div>
       </div>
 
-      {/* Modals */}
       <EventEditorModal
         open={editorOpen}
         onClose={() => setEditorOpen(false)}
