@@ -167,7 +167,8 @@ export async function POST(request: Request): Promise<Response> {
         body: JSON.stringify({
           model,
           temperature: 0.1,
-          max_tokens: AI_MAX_TOKENS,
+          max_completion_tokens: AI_MAX_TOKENS,
+          ...(model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}),
           response_format: { type: 'json_object' },
           messages: [
             { role: 'system', content: systemPrompt },

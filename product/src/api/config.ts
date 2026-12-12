@@ -3,7 +3,7 @@ export const API_ENDPOINTS = {
     status: '/api/ai/status',
     statusCheck: '/api/ai/status?check=1',
     smartParse: '/api/ai/smart-parse',
-    defaultModel: 'qwen/qwen3.8-27b',
+    defaultModel: 'openai/gpt-oss-120b',
   },
   sync: {
     account: '/api/account',

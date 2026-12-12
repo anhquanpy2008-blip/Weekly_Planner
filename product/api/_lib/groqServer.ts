@@ -1,7 +1,7 @@
 
 export const GROQ_CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions';
 export const GROQ_MODELS_URL = 'https://api.groq.com/openai/v1/models';
-export const DEFAULT_SERVER_GROQ_MODEL = 'qwen/qwen3.8-27b';
+export const DEFAULT_SERVER_GROQ_MODEL = 'openai/gpt-oss-120b';
 
 export const AI_RATE_LIMIT_WINDOW_MS = 60_000;
 export const AI_RATE_LIMIT_MAX_REQUESTS = 10;

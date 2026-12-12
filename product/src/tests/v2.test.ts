@@ -115,7 +115,7 @@ describe('V2 Groq AI Parser & Error Handling (Mocked /api/ai/*)', () => {
       return new Response(
         JSON.stringify({
           content: JSON.stringify(mockAiJson),
-          model: 'qwen/qwen3.8-27b',
+          model: 'openai/gpt-oss-120b',
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },
       );
@@ -173,7 +173,7 @@ describe('V2 Groq AI Parser & Error Handling (Mocked /api/ai/*)', () => {
     await expect(
       parseWithGroqAi('test', CTX, {
         fetchImpl: async () =>
-          new Response(JSON.stringify({ content: '{bad json', model: 'qwen/qwen3.8-27b' }), {
+          new Response(JSON.stringify({ content: '{bad json', model: 'openai/gpt-oss-120b' }), {
             status: 200,
             headers: { 'Content-Type': 'application/json' },
           }),
@@ -190,7 +190,7 @@ describe('V2 Groq AI Parser & Error Handling (Mocked /api/ai/*)', () => {
           JSON.stringify({
             ok: true,
             configured: true,
-            model: 'qwen/qwen3.8-27b',
+            model: 'openai/gpt-oss-120b',
             modelAvailable: true,
             availableModelsCount: 12,
           }),

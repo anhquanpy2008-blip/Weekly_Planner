@@ -172,11 +172,11 @@ describe('Security Hardening', () => {
         const [, init] = fetchSpy.mock.calls[0];
         const sent = JSON.parse(String(init?.body)) as {
           model: string;
-          max_tokens: number;
+          max_completion_tokens: number;
           messages: Array<{ role: string; content: string }>;
         };
         expect(sent.model).toBe('llama-3.3-70b-versatile');
-        expect(sent.max_tokens).toBeLessThanOrEqual(2048);
+        expect(sent.max_completion_tokens).toBeLessThanOrEqual(2048);
         expect(sent.messages[0].role).toBe('system');
         expect(sent.messages[0].content).toContain('WeekFlow');
         expect(sent.messages[1]).toEqual({ role: 'user', content: 'Thứ 2 8h học bài' });
