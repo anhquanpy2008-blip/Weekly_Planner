@@ -24,6 +24,7 @@ interface MockTelegramLink {
   accountId: string;
   chatId: number;
   enabled: boolean;
+  digestTime: string;
   lastDigestDate: string | null;
   linkedAt: string;
 }
@@ -135,24 +136,35 @@ function createInMemoryNeonDb() {
         accountId,
         chatId,
         enabled: true,
+        digestTime: existing?.digestTime ?? '06:30',
         lastDigestDate: existing?.lastDigestDate ?? null,
         linkedAt,
       });
       return [];
     }
 
-    if (query.startsWith('SELECT account_id FROM telegram_links WHERE chat_id =')) {
+    if (query.startsWith('SELECT account_id, digest_time FROM telegram_links WHERE chat_id =')) {
       const chatId = Number(values[0]);
       for (const link of telegramLinks.values()) {
-        if (link.chatId === chatId) return [{ account_id: link.accountId }];
+        if (link.chatId === chatId) {
+          return [{ account_id: link.accountId, digest_time: link.digestTime }];
+        }
       }
       return [];
     }
 
-    if (query.startsWith('SELECT account_id, enabled FROM telegram_links WHERE chat_id =')) {
+    if (query.startsWith('SELECT account_id, enabled, digest_time FROM telegram_links WHERE chat_id =')) {
       const chatId = Number(values[0]);
       for (const link of telegramLinks.values()) {
-        if (link.chatId === chatId) return [{ account_id: link.accountId, enabled: link.enabled }];
+        if (link.chatId === chatId) {
+          return [
+            {
+              account_id: link.accountId,
+              enabled: link.enabled,
+              digest_time: link.digestTime,
+            },
+          ];
+        }
       }
       return [];
     }
@@ -165,10 +177,31 @@ function createInMemoryNeonDb() {
       return [];
     }
 
+    if (query.startsWith('UPDATE telegram_links SET enabled = true WHERE account_id =')) {
+      const accountId = String(values[0]);
+      const link = telegramLinks.get(accountId);
+      if (link) link.enabled = true;
+      return [];
+    }
+
     if (query.startsWith('UPDATE telegram_links SET enabled = false WHERE account_id =')) {
       const accountId = String(values[0]);
       const link = telegramLinks.get(accountId);
       if (link) link.enabled = false;
+      return [];
+    }
+
+    if (query.startsWith('UPDATE telegram_links SET digest_time =')) {
+      const nextTime = String(values[0]);
+      const accountId = String(values[1]);
+      const link = telegramLinks.get(accountId);
+      if (link) link.digestTime = nextTime;
+      return [];
+    }
+
+    if (query.startsWith('DELETE FROM telegram_links WHERE account_id =')) {
+      const accountId = String(values[0]);
+      telegramLinks.delete(accountId);
       return [];
     }
 
@@ -180,17 +213,20 @@ function createInMemoryNeonDb() {
       return [];
     }
 
-    if (query.startsWith('SELECT tl.account_id, tl.chat_id, s.payload FROM telegram_links tl')) {
-      const todayVn = String(values[0]);
+    if (query.startsWith('SELECT tl.account_id, tl.chat_id, tl.digest_time, s.payload FROM telegram_links tl')) {
+      const currentTimeVn = String(values[0]);
+      const todayVn = String(values[1]);
       const out: Array<Record<string, unknown>> = [];
       for (const link of telegramLinks.values()) {
         if (!link.enabled) continue;
+        if (link.digestTime > currentTimeVn) continue;
         if (link.lastDigestDate !== null && link.lastDigestDate >= todayVn) continue;
         const snap = snapshots.get(link.accountId);
         if (!snap) continue;
         out.push({
           account_id: link.accountId,
           chat_id: link.chatId,
+          digest_time: link.digestTime,
           payload: snap.payload,
         });
       }
@@ -501,6 +537,7 @@ describe('Phiếu 3 & 4: Neon Cloud Sync + Telegram Bot & Morning Digest', () =>
       accountId,
       chatId: 77701,
       enabled: true,
+      digestTime: '06:30',
       lastDigestDate: null,
       linkedAt: '2026-12-07T00:00:00.000Z',
     });
@@ -514,5 +551,108 @@ describe('Phiếu 3 & 4: Neon Cloud Sync + Telegram Bot & Morning Digest', () =>
     });
     expect(res).toEqual({ sent: 0, disabled: 1, skipped: 0 });
     expect(db.telegramLinks.get(accountId)?.enabled).toBe(false);
+  });
+
+  it('supports full bot command suite: /now, /baocao, /week, /next, /tasks, /overdue, /deadlines, /goals, /stats, /free, /notes, /holidays, /settime, /pause, /resume, /unlink', async () => {
+    const acctRes = await createAccountPost();
+    const { token } = (await acctRes.json()) as { token: string };
+    const accountId = [...db.accounts.values()][0].id;
+
+    const nowDate = new Date('2026-12-08T09:30:00+07:00');
+    const demoData = createDemoSeedData(nowDate);
+    demoData.manualHolidays.push({
+      id: 'h-test',
+      date: '2026-12-25',
+      name: 'Nghỉ lễ thử nghiệm',
+      type: 'public_holiday',
+      source: 'manual',
+      confirmed: true,
+    });
+    await syncPut(
+      new Request('https://weekflow.app/api/sync', {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ payload: demoData, baseUpdatedAt: null }),
+      }),
+    );
+
+    db.telegramLinks.set(accountId, {
+      accountId,
+      chatId: 88801,
+      enabled: true,
+      digestTime: '06:30',
+      lastDigestDate: null,
+      linkedAt: '2026-12-07T00:00:00.000Z',
+    });
+
+    const sent: string[] = [];
+    const mockTgFetch: typeof fetch = async (_u, init) => {
+      const body = JSON.parse(String(init?.body)) as { text: string };
+      sent.push(body.text);
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    };
+
+    const secret = getEnv().TELEGRAM_WEBHOOK_SECRET!;
+    const sendCmd = async (text: string) => {
+      const res = await telegramWebhookPost(
+        new Request('https://weekflow.app/api/telegram/webhook', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Telegram-Bot-Api-Secret-Token': secret,
+          },
+          body: JSON.stringify({
+            message: { chat: { id: 88801, type: 'private' }, text },
+          }),
+        }),
+        { fetchFn: mockTgFetch, nowDate },
+      );
+      expect(res.status).toBe(200);
+      return sent[sent.length - 1];
+    };
+
+    expect(await sendCmd('/now')).toContain('Bản tin WeekFlow');
+    expect(await sendCmd('/baocao')).toContain('Bản tin WeekFlow');
+    expect(await sendCmd('/week')).toContain('Lịch tuần');
+    expect(await sendCmd('/next')).toContain('Đang diễn ra');
+    expect(await sendCmd('/tasks')).toContain('Công việc đang mở');
+    expect(await sendCmd('/overdue')).toContain('quá hạn');
+    expect(await sendCmd('/deadlines')).toContain('Deadline trong 7 ngày');
+    expect(await sendCmd('/goals')).toContain('Mục tiêu tuần');
+    expect(await sendCmd('/stats')).toContain('Thống kê tuần');
+    expect(await sendCmd('/free')).toContain('Khung giờ rảnh hôm nay');
+    expect(await sendCmd('/notes')).toContain('Ghi chú đã ghim');
+    expect(await sendCmd('/holidays')).toContain('Nghỉ lễ thử nghiệm');
+
+    expect(await sendCmd('/settime 99:99')).toContain('Định dạng giờ chưa đúng');
+    expect(await sendCmd('/settime 07:30')).toContain('07:30');
+    expect(db.telegramLinks.get(accountId)?.digestTime).toBe('07:30');
+
+    const beforeDigestTime = await runTelegramDigest({
+      nowDate: new Date('2026-12-08T07:00:00+07:00'),
+      fetchFn: mockTgFetch,
+    });
+    expect(beforeDigestTime.sent).toBe(0);
+
+    const atDigestTime = await runTelegramDigest({
+      nowDate: new Date('2026-12-08T07:35:00+07:00'),
+      fetchFn: mockTgFetch,
+    });
+    expect(atDigestTime.sent).toBe(1);
+
+    expect(await sendCmd('/pause')).toContain('tạm dừng');
+    expect(db.telegramLinks.get(accountId)?.enabled).toBe(false);
+
+    expect(await sendCmd('/resume')).toContain('07:30');
+    expect(db.telegramLinks.get(accountId)?.enabled).toBe(true);
+
+    expect(await sendCmd('/unlink')).toContain('hủy liên kết');
+    expect(db.telegramLinks.has(accountId)).toBe(false);
+    expect(db.snapshots.has(accountId)).toBe(true);
+
+    expect(await sendCmd('/today')).toContain('chưa liên kết');
   });
 });

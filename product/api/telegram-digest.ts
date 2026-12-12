@@ -10,14 +10,17 @@ export async function runTelegramDigest(options?: {
 }): Promise<{ sent: number; disabled: number; skipped: number }> {
   const nowDate = options?.nowDate ?? new Date();
   const fetchFn = options?.fetchFn ?? fetch;
-  const todayVn = getVietnamNow(nowDate).dateStr;
+  const vnNow = getVietnamNow(nowDate);
+  const todayVn = vnNow.dateStr;
+  const currentTimeVn = vnNow.timeStr;
 
   const sql = getSql();
   const rows = await sql`
-    SELECT tl.account_id, tl.chat_id, s.payload
+    SELECT tl.account_id, tl.chat_id, tl.digest_time, s.payload
     FROM telegram_links tl
     JOIN snapshots s ON s.account_id = tl.account_id
     WHERE tl.enabled = true
+      AND tl.digest_time <= ${currentTimeVn}
       AND (tl.last_digest_date IS NULL OR tl.last_digest_date < ${todayVn}::date)
   `;
 

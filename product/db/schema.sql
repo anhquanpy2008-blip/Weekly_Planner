@@ -15,9 +15,13 @@ CREATE TABLE IF NOT EXISTS telegram_links (
   account_id uuid PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
   chat_id bigint UNIQUE NOT NULL,
   enabled boolean NOT NULL DEFAULT true,
+  digest_time text NOT NULL DEFAULT '06:30',
   last_digest_date date,
   linked_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE telegram_links
+  ADD COLUMN IF NOT EXISTS digest_time text NOT NULL DEFAULT '06:30';
 
 CREATE TABLE IF NOT EXISTS one_time_codes (
   code_hash text PRIMARY KEY,
