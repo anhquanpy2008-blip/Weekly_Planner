@@ -1,6 +1,3 @@
--- WeekFlow Cloud Sync Schema (Supabase + Row Level Security)
--- Chạy đoạn SQL này trong Supabase SQL Editor để bật đồng bộ nhiều thiết bị an toàn.
-
 create table if not exists public.weekflow_backups (
   user_id uuid primary key references auth.users(id) on delete cascade,
   schema_version integer not null default 1,
@@ -8,7 +5,6 @@ create table if not exists public.weekflow_backups (
   updated_at timestamptz not null default now()
 );
 
--- Bắt buộc bật Row Level Security (RLS) để mỗi người dùng chỉ truy cập dữ liệu của chính mình
 alter table public.weekflow_backups enable row level security;
 
 drop policy if exists "Users can read own weekflow backup" on public.weekflow_backups;
