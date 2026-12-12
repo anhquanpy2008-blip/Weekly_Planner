@@ -1,0 +1,160 @@
+/* FullCalendar stationery-grid integration using WeekFlow CSS variables */
+.wf-calendar .fc {
+  --fc-border-color: var(--wf-border);
+  --fc-page-bg-color: var(--wf-surface);
+  --fc-neutral-bg-color: var(--wf-surface-muted);
+  --fc-neutral-text-color: var(--wf-muted);
+  --fc-today-bg-color: color-mix(in srgb, var(--wf-primary) 5%, var(--wf-surface));
+  --fc-now-indicator-color: var(--wf-primary);
+  --fc-event-border-color: transparent;
+  --fc-list-event-hover-bg-color: var(--wf-surface-muted);
+  color: var(--wf-text);
+  background-color: var(--wf-surface);
+  font-size: 13px;
+}
+
+.wf-calendar .fc .fc-scrollgrid,
+.wf-calendar .fc .fc-scrollgrid table,
+.wf-calendar .fc .fc-scrollgrid-section > td,
+.wf-calendar .fc .fc-scrollgrid-section > th,
+.wf-calendar .fc .fc-scrollgrid-section-header > th,
+.wf-calendar .fc .fc-scrollgrid-section-sticky > * {
+  background-color: var(--wf-surface);
+  border-color: var(--wf-border);
+  color: var(--wf-text);
+}
+
+.wf-calendar .fc .fc-scrollgrid {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.wf-calendar .fc .fc-col-header,
+.wf-calendar .fc .fc-col-header-cell {
+  background-color: var(--wf-bg);
+  color: var(--wf-text);
+  border-color: var(--wf-border);
+}
+
+.wf-calendar .fc .fc-col-header-cell {
+  padding: 8px 4px;
+  font-weight: 500;
+  position: relative;
+}
+
+.wf-calendar .fc .fc-col-header-cell-cushion {
+  color: var(--wf-text);
+  text-decoration: none;
+  padding: 2px 4px;
+  width: 100%;
+}
+
+/* Signature detail: crisp 2px ink rule atop today's column header */
+.wf-calendar .fc .fc-col-header-cell.fc-day-today {
+  background-color: color-mix(in srgb, var(--wf-primary) 7%, var(--wf-bg));
+  box-shadow: inset 0 2px 0 var(--wf-primary);
+}
+
+.wf-calendar .fc .fc-timegrid-axis,
+.wf-calendar .fc .fc-timegrid-axis-cushion,
+.wf-calendar .fc .fc-timegrid-slot-label,
+.wf-calendar .fc .fc-timegrid-slot-label-cushion {
+  background-color: var(--wf-surface);
+  color: var(--wf-muted);
+  font-family: var(--wf-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.wf-calendar .fc .fc-scrollgrid-section-header .fc-timegrid-axis {
+  background-color: var(--wf-bg);
+}
+
+.wf-calendar .fc .fc-timegrid-slot {
+  height: 44px;
+}
+
+.wf-calendar .fc .fc-timegrid-slot-minor {
+  border-top-style: dotted;
+  border-top-color: color-mix(in srgb, var(--wf-border) 65%, transparent);
+}
+
+.wf-calendar .fc .fc-timegrid-slot-label {
+  font-size: 11px;
+  vertical-align: top;
+  padding-top: 4px;
+  padding-right: 8px;
+}
+
+.wf-calendar .fc .fc-daygrid-day-number {
+  color: var(--wf-text);
+  font-family: var(--wf-font-mono);
+  font-size: 12px;
+}
+
+.wf-calendar .fc .fc-day-other .fc-daygrid-day-number {
+  color: var(--wf-muted);
+  opacity: 0.65;
+}
+
+.wf-calendar .fc .fc-timegrid-event {
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--wf-cat-text) 10%, transparent);
+  box-shadow: none;
+  padding: 3px 6px;
+  overflow: hidden;
+  transition: opacity 140ms var(--wf-ease);
+}
+
+.wf-calendar .fc .fc-timegrid-event:hover {
+  opacity: 0.94;
+}
+
+.wf-calendar .fc .fc-daygrid-event {
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--wf-cat-text) 10%, transparent);
+  padding: 2px 6px;
+}
+
+.wf-calendar .fc .fc-event-main {
+  color: var(--wf-cat-text);
+}
+
+.wf-calendar .fc .fc-timegrid-now-indicator-line {
+  border-top-width: 2px;
+  border-color: var(--wf-primary);
+}
+
+.wf-calendar .fc .fc-timegrid-now-indicator-arrow {
+  border-color: var(--wf-primary);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.wf-calendar .fc .fc-list {
+  border-radius: 8px;
+  overflow: hidden;
+  border-color: var(--wf-border);
+  background-color: var(--wf-surface);
+}
+
+.wf-calendar .fc .fc-list-day-cushion,
+.wf-calendar .fc .fc-list-table th {
+  background-color: var(--wf-bg);
+  color: var(--wf-text);
+  font-weight: 500;
+}
+
+.wf-calendar .fc .fc-list-event td {
+  background-color: var(--wf-surface);
+  color: var(--wf-text);
+  border-color: var(--wf-border);
+}
+
+.wf-calendar .fc .fc-list-empty {
+  background-color: var(--wf-surface);
+  color: var(--wf-muted);
+}
+
+.wf-calendar .fc .fc-highlight {
+  background: color-mix(in srgb, var(--wf-primary) 12%, transparent);
+}

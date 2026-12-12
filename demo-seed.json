@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "description": "Relative demo seed. Materialize dates relative to Monday of current Vietnam week. All IDs are fixture IDs; convert consistently if UUID required. Do not persist this relative shape directly.",
+  "categories": [
+    {
+      "id": "work",
+      "name": "Công việc",
+      "kind": "work",
+      "color": "#CFE5D6"
+    },
+    {
+      "id": "study",
+      "name": "Học tập",
+      "kind": "study",
+      "color": "#E4DDF3"
+    },
+    {
+      "id": "health",
+      "name": "Sức khỏe",
+      "kind": "health",
+      "color": "#F4E2BF"
+    },
+    {
+      "id": "personal",
+      "name": "Cá nhân",
+      "kind": "personal",
+      "color": "#D9E8F5"
+    },
+    {
+      "id": "rest",
+      "name": "Nghỉ ngơi",
+      "kind": "rest",
+      "color": "#F2DCD5"
+    }
+  ],
+  "events": [
+    {
+      "id": "w00",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 0,
+      "startTime": "08:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "w01",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 0,
+      "startTime": "13:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "w10",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 1,
+      "startTime": "08:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "w11",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 1,
+      "startTime": "13:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "w20",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 2,
+      "startTime": "08:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "w21",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 2,
+      "startTime": "13:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "w30",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 3,
+      "startTime": "08:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "w31",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 3,
+      "startTime": "13:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "w40",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 4,
+      "startTime": "08:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "w41",
+      "title": "Làm việc",
+      "categoryId": "work",
+      "dayOffset": 4,
+      "startTime": "13:00",
+      "durationMinutes": 240,
+      "busy": true
+    },
+    {
+      "id": "s0",
+      "title": "Tự học / nghiên cứu",
+      "categoryId": "study",
+      "dayOffset": 0,
+      "startTime": "19:00",
+      "durationMinutes": 90,
+      "busy": true,
+      "taskId": "t1"
+    },
+    {
+      "id": "s2",
+      "title": "Tự học / nghiên cứu",
+      "categoryId": "study",
+      "dayOffset": 2,
+      "startTime": "19:00",
+      "durationMinutes": 90,
+      "busy": true,
+      "taskId": "t1"
+    },
+    {
+      "id": "s4",
+      "title": "Tự học / nghiên cứu",
+      "categoryId": "study",
+      "dayOffset": 4,
+      "startTime": "19:00",
+      "durationMinutes": 90,
+      "busy": true,
+      "taskId": "t1"
+    },
+    {
+      "id": "gym",
+      "title": "Tập thể dục",
+      "categoryId": "health",
+      "dayOffset": 1,
+      "startTime": "17:30",
+      "durationMinutes": 60,
+      "busy": true
+    },
+    {
+      "id": "review",
+      "title": "Review tuần",
+      "categoryId": "personal",
+      "dayOffset": 6,
+      "startTime": "19:00",
+      "durationMinutes": 45,
+      "busy": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Hoàn thành báo cáo dự án",
+      "categoryId": "work",
+      "priority": "urgent",
+      "status": "in_progress",
+      "dueDayOffset": 3,
+      "dueTime": "17:00",
+      "plannedWeekOffset": 0,
+      "estimateMinutes": 180,
+      "subtasks": [
+        {
+          "id": "st1",
+          "title": "Thu thập tài liệu",
+          "done": true
+        },
+        {
+          "id": "st2",
+          "title": "Viết báo cáo",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Ôn tập tiếng Anh",
+      "categoryId": "study",
+      "priority": "high",
+      "status": "todo",
+      "dueDayOffset": 4,
+      "plannedWeekOffset": 0,
+      "estimateMinutes": 90,
+      "subtasks": []
+    },
+    {
+      "id": "t3",
+      "title": "Chuẩn bị kế hoạch tuần",
+      "categoryId": "personal",
+      "priority": "medium",
+      "status": "done",
+      "plannedWeekOffset": 0,
+      "completedDayOffset": 0,
+      "subtasks": []
+    },
+    {
+      "id": "t4",
+      "title": "Đọc tài liệu React",
+      "categoryId": "study",
+      "priority": "medium",
+      "status": "todo",
+      "dueDayOffset": 6,
+      "plannedWeekOffset": 0,
+      "estimateMinutes": 60,
+      "subtasks": []
+    },
+    {
+      "id": "t5",
+      "title": "Sắp xếp bàn làm việc",
+      "categoryId": "personal",
+      "priority": "low",
+      "status": "done",
+      "plannedWeekOffset": 0,
+      "completedDayOffset": 0,
+      "subtasks": []
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "title": "Kế hoạch tuần",
+      "body": "## 3 việc quan trọng\n- Hoàn thành báo cáo\n- Học tiếng Anh\n- Dành thời gian nghỉ ngơi",
+      "pinned": true,
+      "tags": [
+        "tuần"
+      ],
+      "weekOffset": 0
+    }
+  ],
+  "goals": [
+    {
+      "id": "g1",
+      "title": "Học tập 5 giờ",
+      "metric": "minutes",
+      "target": 300,
+      "categoryId": "study",
+      "weekOffset": 0
+    },
+    {
+      "id": "g2",
+      "title": "Hoàn thành công việc tuần",
+      "metric": "task_count",
+      "target": 5,
+      "taskIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "weekOffset": 0
+    },
+    {
+      "id": "g3",
+      "title": "Tập thể dục 3 buổi",
+      "metric": "count",
+      "target": 3,
+      "manualValue": 1,
+      "weekOffset": 0
+    }
+  ],
+  "timeLogs": [
+    {
+      "id": "l1",
+      "categoryId": "study",
+      "taskId": "t2",
+      "dayOffset": 0,
+      "startTime": "07:00",
+      "durationMinutes": 60,
+      "source": "manual"
+    }
+  ],
+  "settings": {
+    "locale": "vi-VN",
+    "timeZone": "Asia/Ho_Chi_Minh",
+    "weekStartsOn": 1,
+    "themeMode": "system",
+    "lightThemeId": "sage",
+    "darkThemeId": "forest",
+    "availability": [
+      {
+        "weekday": 1,
+        "windows": [
+          {
+            "start": "06:00",
+            "end": "23:00"
+          }
+        ]
+      },
+      {
+        "weekday": 2,
+        "windows": [
+          {
+            "start": "06:00",
+            "end": "23:00"
+          }
+        ]
+      },
+      {
+        "weekday": 3,
+        "windows": [
+          {
+            "start": "06:00",
+            "end": "23:00"
+          }
+        ]
+      },
+      {
+        "weekday": 4,
+        "windows": [
+          {
+            "start": "06:00",
+            "end": "23:00"
+          }
+        ]
+      },
+      {
+        "weekday": 5,
+        "windows": [
+          {
+            "start": "06:00",
+            "end": "23:00"
+          }
+        ]
+      },
+      {
+        "weekday": 6,
+        "windows": [
+          {
+            "start": "06:00",
+            "end": "23:00"
+          }
+        ]
+      },
+      {
+        "weekday": 7,
+        "windows": [
+          {
+            "start": "06:00",
+            "end": "23:00"
+          }
+        ]
+      }
+    ]
+  }
+}

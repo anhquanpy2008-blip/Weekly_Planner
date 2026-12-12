@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF4EE" />
+      <stop offset="55%" stop-color="#F6F8F4" />
+      <stop offset="100%" stop-color="#E5EFE7" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="76%" cy="22%" r="32%">
+      <stop offset="0%" stop-color="#FFF9E6" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#F6EED5" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#F6EED5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8DCCE" />
+      <stop offset="100%" stop-color="#B5CEBD" />
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BC0A9" />
+      <stop offset="100%" stop-color="#7EA88F" />
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58876D" />
+      <stop offset="100%" stop-color="#3B6951" />
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="65%" stop-color="#F4F8F4" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#EDF4EE" stop-opacity="0.82" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)" />
+  <rect width="1600" height="900" fill="url(#sunGlow)" />
+  <circle cx="1216" cy="198" r="56" fill="#FFFDF5" opacity="0.85" />
+
+  <!-- Far misty ridge -->
+  <path
+    d="M0 540 C220 460, 410 490, 640 535 C890 585, 1120 430, 1380 475 C1485 493, 1550 515, 1600 525 L1600 900 L0 900 Z"
+    fill="url(#hillFar)"
+    opacity="0.72"
+  />
+  <rect y="460" width="1600" height="220" fill="url(#mist)" />
+
+  <!-- Mid rolling hills -->
+  <path
+    d="M0 635 C210 560, 480 575, 760 650 C1030 722, 1270 555, 1600 610 L1600 900 L0 900 Z"
+    fill="url(#hillMid)"
+    opacity="0.8"
+  />
+  <rect y="585" width="1600" height="190" fill="url(#mist)" opacity="0.7" />
+
+  <!-- Foreground gentle slope -->
+  <path
+    d="M0 745 C310 690, 620 790, 980 735 C1240 696, 1440 730, 1600 760 L1600 900 L0 900 Z"
+    fill="url(#hillNear)"
+    opacity="0.78"
+  />
+</svg>

@@ -1,0 +1,10 @@
+{
+  "description": "Bundled offline fallback sample for Vietnam fixed holidays. Lunar dates are computed client-side in UTC+7.",
+  "country": "VN",
+  "fixedAnnualHolidays": [
+    { "month": 1, "day": 1, "name": "Tết Dương lịch", "type": "public_holiday" },
+    { "month": 4, "day": 30, "name": "Ngày Giải phóng miền Nam", "type": "public_holiday" },
+    { "month": 5, "day": 1, "name": "Ngày Quốc tế Lao động", "type": "public_holiday" },
+    { "month": 9, "day": 2, "name": "Ngày Quốc khánh Việt Nam", "type": "public_holiday" }
+  ]
+}
