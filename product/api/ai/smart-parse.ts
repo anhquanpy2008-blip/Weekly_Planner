@@ -1,5 +1,5 @@
-import { isValidDateOnly } from '../../src/domain/dateUtils';
-import { buildSmartInputSystemPrompt } from '../../src/features/smart-input/parsers/systemPrompt';
+import { isValidDateOnly } from '../../src/domain/dateUtils.js';
+import { buildSmartInputSystemPrompt } from '../../src/features/smart-input/parsers/systemPrompt.js';
 import {
   AI_CHAT_TIMEOUT_MS,
   AI_MAX_BODY_BYTES,
@@ -12,7 +12,7 @@ import {
   jsonResponse,
   mapUpstreamGroqError,
   readServerGroqConfig,
-} from '../_lib/groqServer';
+} from '../_lib/groqServer.js';
 
 export async function POST(request: Request): Promise<Response> {
   const ip = getClientIp(request);

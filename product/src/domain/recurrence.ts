@@ -7,7 +7,7 @@ import type {
   TemplateAssignment,
   TemplateException,
   WeeklyRule,
-} from './types';
+} from './types.js';
 import {
   addDaysToDateOnly,
   addMinutesToIso,
@@ -17,8 +17,8 @@ import {
   parseEventTimeMs,
   vnDateEndMs,
   vnDateStartMs,
-} from './dateUtils';
-import { intervalsOverlap } from './intervals';
+} from './dateUtils.js';
+import { intervalsOverlap } from './intervals.js';
 
 const MAX_EXPANSION_DAYS = 400;
 

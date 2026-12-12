@@ -1,4 +1,4 @@
-import { addDaysToDateOnly } from '../../../domain/dateUtils';
+import { addDaysToDateOnly } from '../../../domain/dateUtils.js';
 
 export interface SmartPromptContext {
   selectedWeekStart: string;

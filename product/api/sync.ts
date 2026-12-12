@@ -1,9 +1,9 @@
-import { validateBackupJson } from '../src/store/persistence';
+import { validateBackupJson } from '../src/store/persistence.js';
 import {
   authenticateAccount,
   dbJsonResponse,
   normalizeIsoTimestamp,
-} from './_lib/db';
+} from './_lib/db.js';
 
 const MAX_SYNC_BODY_BYTES = 4 * 1024 * 1024;
 

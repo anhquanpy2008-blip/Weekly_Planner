@@ -1,4 +1,4 @@
-import type { Holiday, MaterializedEvent, PersistedAppData, Priority, Task } from '../../src/domain/types';
+import type { Holiday, MaterializedEvent, PersistedAppData, Priority, Task } from '../../src/domain/types.js';
 import {
   addDaysToDateOnly,
   getIsoWeekday,
@@ -10,9 +10,9 @@ import {
   parseIsoToVnLocal,
   vnDateEndMs,
   vnDateStartMs,
-} from '../../src/domain/dateUtils';
-import { getFreeIntervalsForDay, totalIntervalMinutes } from '../../src/domain/intervals';
-import { materializeEventsForRange } from '../../src/domain/recurrence';
+} from '../../src/domain/dateUtils.js';
+import { getFreeIntervalsForDay, totalIntervalMinutes } from '../../src/domain/intervals.js';
+import { materializeEventsForRange } from '../../src/domain/recurrence.js';
 import {
   computeDailyBreakdown,
   computeGoalProgress,
@@ -20,8 +20,8 @@ import {
   isTaskOverdue,
   isTaskUpcomingDeadline,
   sortTasksByPriorityAndDue,
-} from '../../src/domain/stats';
-import { getServerEnvValue } from './db';
+} from '../../src/domain/stats.js';
+import { getServerEnvValue } from './db.js';
 
 const WEEKDAY_NAMES_VI: Record<number, string> = {
   1: 'Thứ 2',

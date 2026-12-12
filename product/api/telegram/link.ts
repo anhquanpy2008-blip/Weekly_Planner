@@ -4,7 +4,7 @@ import {
   generateRandomBase64Url,
   getServerEnvValue,
   sha256Hex,
-} from '../_lib/db';
+} from '../_lib/db.js';
 
 const LINK_CODE_TTL_MS = 10 * 60 * 1000;
 

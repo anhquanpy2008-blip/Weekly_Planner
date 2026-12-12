@@ -1,13 +1,13 @@
-import type { PersistedAppData } from '../../src/domain/types';
-import { addDaysToDateOnly, getVietnamNow } from '../../src/domain/dateUtils';
-import { validateBackupJson } from '../../src/store/persistence';
+import type { PersistedAppData } from '../../src/domain/types.js';
+import { addDaysToDateOnly, getVietnamNow } from '../../src/domain/dateUtils.js';
+import { validateBackupJson } from '../../src/store/persistence.js';
 import {
   dbJsonResponse,
   getServerEnvValue,
   getSql,
   sha256Hex,
   type SqlTag,
-} from '../_lib/db';
+} from '../_lib/db.js';
 import {
   formatDayScheduleMessage,
   formatFreeSlotsMessage,
@@ -20,7 +20,7 @@ import {
   formatWeeklyStatsMessage,
   isValidTimeHhMm,
   sendTelegramMessage,
-} from '../_lib/telegram';
+} from '../_lib/telegram.js';
 
 interface TelegramMessage {
   text?: string;

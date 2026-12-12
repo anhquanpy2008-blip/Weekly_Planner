@@ -1,8 +1,8 @@
 import { handleSchedule } from '@vercel/schedules';
-import { getVietnamNow } from '../src/domain/dateUtils';
-import { validateBackupJson } from '../src/store/persistence';
-import { getSql } from './_lib/db';
-import { formatDayScheduleMessage, sendTelegramMessage } from './_lib/telegram';
+import { getVietnamNow } from '../src/domain/dateUtils.js';
+import { validateBackupJson } from '../src/store/persistence.js';
+import { getSql } from './_lib/db.js';
+import { formatDayScheduleMessage, sendTelegramMessage } from './_lib/telegram.js';
 
 export async function runTelegramDigest(options?: {
   nowDate?: Date;

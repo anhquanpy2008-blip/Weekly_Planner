@@ -4,7 +4,7 @@ import {
   generateRandomBase64Url,
   getSql,
   sha256Hex,
-} from './_lib/db';
+} from './_lib/db.js';
 
 export async function POST(): Promise<Response> {
   let sql;

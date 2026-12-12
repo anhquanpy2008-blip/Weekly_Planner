@@ -7,7 +7,7 @@ import {
   jsonResponse,
   mapUpstreamGroqError,
   readServerGroqConfig,
-} from '../_lib/groqServer';
+} from '../_lib/groqServer.js';
 
 export async function GET(request: Request): Promise<Response> {
   const { apiKey, model, configured } = readServerGroqConfig();
